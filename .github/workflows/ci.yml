@@ -40,5 +40,5 @@ jobs:
       - name: Validate server files and mod manifest
         run: python scripts/ci_validate.py
 
-      - name: Test validation checks
-        run: python -m unittest discover --start-directory tests --pattern "test_ci_validate.py"
+      - name: Run unit tests
+        run: python -m unittest discover --start-directory tests --pattern "test_*.py"
