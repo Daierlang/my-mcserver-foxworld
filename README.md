@@ -2,7 +2,7 @@
 
 酒狐主题服（女仆 + 酒馆玩法）的服务器工作目录：Minecraft 1.21.1 + NeoForge 21.1.267 + Java 21。
 
-**关于版本管理**：本仓库管理服务端配置、部署脚本和模组清单。`mods/` 与 `client/` 整个目录均不入 Git：服务端模组按清单恢复；客户端资源的版本管理和分发流程尚未确定，暂不纳入协作仓库。
+**关于版本管理**：本仓库管理服务端配置、部署脚本和模组清单。`mods/` 与 `client/` 整个目录均不入 Git：服务端模组按清单恢复；客户端清单、打包脚本（`pack-client.ps1` / `pack-client.bat`）、加 mod 脚本（`add-client-mod.ps1`）与协作流程已入库，详见 `docs\README.md` §②③；`client/` 运行时资源本身不入 Git。
 
 当前 Git 历史仍含有旧提交中的部分模组和客户端文件；忽略规则不会自动从历史记录中删除它们。新的提交会从仓库当前版本中移除这些文件，但不会改写旧历史，因此仓库历史体积不会因这次清理立即缩小。为避免未经协作者同意而强制改写主分支历史，本次不做历史重写。
 
@@ -10,7 +10,7 @@
 
 - `mods/`：本地恢复出的服务端模组目录，不入 Git。
 - `mods-manifest.txt`：完整清单（文件名 | SHA1 | 来源），记录每个服务端模组的精确文件和哈希。
-- `scripts/restore_server_mods.py`：从 Modrinth 恢复并校验模组；手动分发的模组由使用者提供。
+- `scripts/restore_server_mods.py`：从 Modrinth 恢复并校验模组；手动 mod 已随仓库 `manual-mods\server\` 与 `manual-mods\client\` 分发，脚本自动复制校验。
 - `config/`、`defaultconfigs/`：模组配置（含 FTB 任务书 `config/ftbquests/quests/`）
 - `config/touhou_little_maid/sites/llm.json.template`：AI 站点配置模板
 - `server.properties`：服务器配置
@@ -24,19 +24,19 @@
 - `ops.json`、白名单/封禁名单、用户缓存：每台服务器的玩家管理状态，不共享。
 - `libraries/`、NeoForge 安装器：可用官方安装器重建。
 - `mods/`：全部服务端模组 JAR，由清单恢复。
-- `client/`：客户端配置、模组清单、资源包和光影；当前分发方案未定，暂不进入 Git。
+- `client/`：客户端配置、模组清单、资源包和光影；该目录不入 Git，但客户端清单与打包/加 mod 脚本已入库，9 个手动 mod 随仓库 `manual-mods\client\` 分发。
 - `config/touhou_little_maid/sites/llm.json`：可能含 API key；入库的是同目录 `llm.json.template`。
 
 ## 用 mods-manifest.txt 恢复 mods
 
-新克隆仓库或本地 JAR 不完整时，先把手动分发的模组 JAR 放入 `mods/`，再运行恢复脚本。脚本会按 SHA1 从 Modrinth 获取清单中对应的精确文件，并校验所有本地 JAR。需要 Python 3.11 或更新版本：
+新克隆仓库或本地 JAR 不完整时直接运行恢复脚本即可：脚本按 SHA1 从 Modrinth 获取清单中对应的精确文件，并通过 `--manual-dir` 从仓库自带的 `manual-mods/server/` 按文件名复制并校验全部手动分发 JAR，无需再人工下载。需要 Python 3.11 或更新版本：
 
 ```sh
-python scripts/restore_server_mods.py
+python scripts/restore_server_mods.py --manual-dir manual-mods/server
 python scripts/ci_validate.py --check-local-mods
 ```
 
-Windows 也可使用 `py -3 scripts\restore_server_mods.py`。手动分发的条目会明确列出；将这些 JAR 放入 `mods/` 后再次运行即可。新增或更换模组时，同步更新清单中的文件名、SHA1 和来源。
+Windows 使用 `py -3 scripts\restore_server_mods.py --manual-dir manual-mods\server`。手动分发项会按文件名匹配、从 `--manual-dir` 指定目录复制并校验 SHA1，缺失才告警。新增或更换模组时，同步更新清单中的文件名、SHA1 和来源。
 
 ## 启动
 
@@ -57,7 +57,7 @@ Windows 也可使用 `py -3 scripts\restore_server_mods.py`。手动分发的条
 
 ## 客户端整合包
 
-客户端目录整体由 `.gitignore` 排除。客户端整合包需要的文件目前尚未整理成可复现、可供协作者使用的发布流程；现有 `scripts/pack-client.ps1` 仅适用于拥有完整本地 `client/` 资源的维护者工作目录。后续确定资源来源和发布方式后再纳入协作流程。
+客户端 `client/` 运行时资源整体由 `.gitignore` 排除，但整合包发布流程已建立：维护者双击 `scripts\pack-client.bat`（或运行 `scripts\pack-client.ps1`）产出 `dist\酒狐客户端_<版本>.zip`；协作者在 PCL 安装 NeoForge 1.21.267 后解压覆盖到独立版本目录即玩。新增/更换客户端 mod 用 `scripts\add-client-mod.ps1` 登记清单。完整协作流程见 `docs\README.md`。手动 mod 已随仓库 `manual-mods\client\` 分发，打包脚本自动复制校验；但 `client/` 其余配置/资源包/光影仍需本地完整目录，协作者自身 clone 不含这些资源，需从维护者获取打包好的 ZIP。
 
 NeoForge 服务端要求连接的客户端也安装 NeoForge；未安装 NeoForge 的原版客户端会在握手阶段被拒绝。因此客户端联机测试必须启动真正的 NeoForge 客户端，普通协议机器人不等同于真实模组客户端。
 
@@ -126,7 +126,7 @@ python -m unittest discover --start-directory tests --pattern "test_*.py"
 
 ### 获取并启动客户端
 
-1. 向维护者获取当前确认可用的客户端整合包 ZIP；客户端资源不在 Git 克隆内容中。
+1. 向维护者获取当前确认可用的客户端整合包 ZIP（由维护者双击 `scripts\pack-client.bat` 产出）；客户端 `client/` 资源不在 Git 克隆内容中。
 2. 确认整合包对应 Minecraft 1.21.1 和 NeoForge 21.1.267。在 PCL 中使用独立版本目录，将 ZIP 内的 `mods/`、`config/`、`resourcepacks/`、`shaderpacks/` 和可选的 `options.txt` 解压到该目录。`options.txt` 会覆盖本地设置；不需要时可不复制。
 3. 从 PCL 启动该 NeoForge 版本，先确认能进入主菜单且没有模组加载错误。原版客户端不能加入 NeoForge 服务端。
 
@@ -144,11 +144,11 @@ python -m unittest discover --start-directory tests --pattern "test_*.py"
    python -m unittest discover --start-directory tests --pattern "test_*.py"
    ```
 
-   新克隆仓库后，先运行 `python scripts\restore_server_mods.py` 获取 Modrinth 模组；按脚本提示准备手动分发的 JAR 后，再运行 `python scripts\ci_validate.py --check-local-mods` 校验完整模组包。
+   新克隆仓库后，先运行 `python scripts\restore_server_mods.py --manual-dir manual-mods\server` 获取 Modrinth 模组并从仓库自带目录复制手动分发 JAR，再运行 `python scripts\ci_validate.py --check-local-mods` 校验完整模组包，无需人工下载。
 3. 若变更涉及模组或配置，完成前述本地开服、客户端启动和加入测试。在 Pull Request 中说明改了什么、使用的 Minecraft/NeoForge 版本及测试结果；GitHub CI 只做静态校验，不会替代这些本地测试。
 4. 由维护者审核并负责生产部署。协作者不要直接覆盖生产服务器文件或世界；部署前备份和部署操作按“手动部署”一节执行。
 
 ### 客户端内容协作状态
 
-客户端 `client/` 内容及相关清单当前全部忽略，协作者无法通过克隆仓库获取或提交客户端资源。客户端包的维护、打包和分发方式暂不属于当前协作流程，待后续确定方案后再恢复相关指引。
+客户端 `client/` 运行时资源不入 Git，协作者 clone 不含该目录，需向维护者获取打包好的 ZIP；但客户端清单、打包脚本（`pack-client.ps1` / `pack-client.bat`）、加 mod 脚本（`add-client-mod.ps1`）与协作流程已入库，9 个手动 mod 随 `manual-mods\client\` 分发。维护者用打包脚本产出 ZIP、协作者用 PCL 解压覆盖的完整流程见 `docs\README.md` §②③。
 

@@ -5,7 +5,7 @@
 # 行为:
 #   1. 逐行读清单；jar 已存在且 SHA1 匹配 -> 跳过
 #   2. Modrinth 项: curl.exe 下载到临时文件 -> 校验 SHA1 -> 不符即删除并报错
-#   3. 手动下载项: 本地缺失只警告，不尝试下载，列出需人工获取的提示
+#   3. 手动下载项: 优先从仓库自带 manual-mods\server\ 复制（按文件名匹配 + SHA1 校验），仍缺失才警告
 # 本脚本不改动 mods/ 中已存在且校验通过的 jar。
 param(
     [string]$ModsDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'mods'),
@@ -23,7 +23,8 @@ if (-not (Test-Path -LiteralPath $ModsDir)) {
 Write-Host "目标目录: $ModsDir"
 Write-Host "清单: $Manifest"
 
-$skipped = 0; $downloaded = 0; $failed = 0; $manualMissing = 0
+$skipped = 0; $downloaded = 0; $failed = 0; $manualMissing = 0; $manualCopied = 0
+$repoRoot = Split-Path -Parent $PSScriptRoot
 $manualList = @()
 
 foreach ($raw in (Get-Content -LiteralPath $Manifest -Encoding UTF8)) {
@@ -43,8 +44,19 @@ foreach ($raw in (Get-Content -LiteralPath $Manifest -Encoding UTF8)) {
         Write-Warning "已存在但 SHA1 不符: $name (期望 $sha1，实际 $actual)，将重新下载覆盖"
     }
 
-    # 手动下载项 -> 仅警告
+    # 手动下载项 -> 优先从仓库自带 manual-mods\server\ 复制（按文件名匹配 + SHA1 校验），找不到才警告
     if ($source -like '手动下载*') {
+        $bundled = Join-Path $repoRoot "manual-mods\server\$name"
+        if (Test-Path -LiteralPath $bundled) {
+            $bundledSha = (Get-FileHash -LiteralPath $bundled -Algorithm SHA1).Hash.ToLower()
+            if ($bundledSha -eq $sha1) {
+                Copy-Item -LiteralPath $bundled -Destination $dest -Force
+                Write-Host "COPY  $name  (来自仓库 manual-mods\server\)"
+                $manualCopied++
+                continue
+            }
+            Write-Warning "仓库自带手动 jar SHA1 不符: $name (期望 $sha1，实际 $bundledSha)"
+        }
         Write-Warning "MANUAL $name  $source"
         $manualList += "$name  ($source)"
         $manualMissing++
@@ -94,12 +106,13 @@ Write-Host "==== 汇总 ===="
 Write-Host "跳过(已存在且匹配): $skipped"
 Write-Host "新下载并校验通过: $downloaded"
 Write-Host "失败: $failed"
+Write-Host "手动项从仓库自带目录复制: $manualCopied"
 Write-Host "手动下载缺失(需人工处理): $manualMissing"
 if ($manualList.Count -gt 0) {
     Write-Host "---- 需人工下载的条目 ----"
     $manualList | ForEach-Object { Write-Host "  $_" }
     Write-Host "提示: FTB 系见 https://www.curseforge.com/minecraft/mc-mods/ftb-library-neoforge 等官方页；"
     Write-Host "      女仆相关(feastwineallgone / kitsunes-vintage / laowu_maid / maiduuidfix / Promaid)见原发布页；"
-    Write-Host "      下载后放入 $ModsDir 并核对清单 SHA1。"
+    Write-Host "      下载后放入 $ModsDir 并核对清单 SHA1；或放入仓库 manual-mods\server\ 供脚本自动复制。"
 }
 if ($failed -gt 0) { exit 2 }

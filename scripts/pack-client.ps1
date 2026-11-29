@@ -7,9 +7,9 @@
 #   2. 本机 PowerShell 的 Invoke-WebRequest/TLS 可能损坏（SEC_E_NO_CREDENTIALS），
 #      脚本全部使用 curl.exe（Windows 10+ 自带）下载，不依赖 PowerShell 网络栈。
 #   3. 打包来源:
-#      - mods: 优先从 PCL 版本目录复制现成 jar；缺失项按 client/client-mods-manifest.txt
-#        中的 Modrinth slug 经 API 按 SHA1 下载对应文件；来源为「手动下载」的 jar 从
-#        client\manual-mods\（随仓库分发）复制
+#      - mods: 手动下载项优先从仓库 manual-mods\client\ 复制（SHA1 校验）；其余优先从 PCL
+#        版本目录复制现成 jar；缺失项按 client/client-mods-manifest.txt 中的 Modrinth slug
+#        经 API 按 SHA1 下载对应文件
 #      - 其余: 直接打包 client\ 下的 config / resourcepacks / shaderpacks / options.txt.template
 #
 # 产物结构（zip 内）: mods\ config\ resourcepacks\ shaderpacks\ options.txt
@@ -38,25 +38,28 @@ New-Item -ItemType Directory -Force -Path "$staging\mods" | Out-Null
 try {
     # ---------- mods ----------
     $entries = Get-Content -LiteralPath $manifest | Where-Object { $_ -match '\S' -and $_ -notmatch '^\s*#' }
-    $dl = 0; $copy = 0; $fail = 0
+    $dl = 0; $copy = 0; $fail = 0; $repoCopy = 0
     foreach ($line in $entries) {
         $parts = $line -split '\s*\|\s*'
         if ($parts.Count -lt 3) { continue }
         $name = $parts[0]; $sha1 = $parts[1]; $source = $parts[2]
         $dest = Join-Path "$staging\mods" $name
-        # 1) 版本目录已有现成 jar
-        $existing = $null
-        if ($verDir) {
-            $p = Join-Path "$verDir\mods" $name
-            if (Test-Path -LiteralPath $p) { $existing = $p }
+        $isManual = $source -like '手动下载*'
+        $repoManual = Join-Path $repoRoot "manual-mods\client\$name"
+        # 1) 手动下载项: 优先从仓库自带 manual-mods\client\ 复制（按文件名匹配 + SHA1 校验）
+        if ($isManual -and (Test-Path -LiteralPath $repoManual)) {
+            $bundledSha = (Get-FileHash -LiteralPath $repoManual -Algorithm SHA1).Hash.ToLower()
+            if ($bundledSha -eq $sha1) {
+                Copy-Item -LiteralPath $repoManual -Destination $dest -Force
+                $copy++; $repoCopy++
+            } else {
+                Write-Warning "仓库自带手动 jar SHA1 不符: $name (期望 $sha1，实际 $bundledSha)"
+                $fail++
+            }
         }
-        if ($existing) {
-            Copy-Item -LiteralPath $existing -Destination $dest -Force
-            $copy++
-        }
-        # 2) client\manual-mods\（随仓库分发的手动下载 jar）
-        elseif (Test-Path -LiteralPath (Join-Path $clientDir 'manual-mods' $name)) {
-            Copy-Item -LiteralPath (Join-Path $clientDir 'manual-mods' $name) -Destination $dest -Force
+        # 2) 版本目录已有现成 jar
+        elseif ($verDir -and (Test-Path -LiteralPath (Join-Path "$verDir\mods" $name))) {
+            Copy-Item -LiteralPath (Join-Path "$verDir\mods" $name) -Destination $dest -Force
             $copy++
         }
         # 3) Modrinth: 按 SHA1 反查版本文件并下载
@@ -83,10 +86,10 @@ try {
             if ($ok) { $dl++ } else { Write-Warning "下载失败: $name ($sha1)"; $fail++ }
         }
         else {
-            Write-Warning "跳过（手动下载且本地缺失）: $name"; $fail++
+            Write-Warning "跳过（手动下载且仓库/本地均无匹配 jar）: $name"; $fail++
         }
     }
-    "mods: 复制 $copy 个现成 jar, 下载 $dl 个, 失败/跳过 $fail 个"
+    "mods: 复制 $copy 个现成 jar (其中 $repoCopy 个来自仓库 manual-mods\client\), 下载 $dl 个, 失败/跳过 $fail 个"
 
     # ---------- 其余四件套 ----------
     foreach ($d in 'config','resourcepacks','shaderpacks') {
