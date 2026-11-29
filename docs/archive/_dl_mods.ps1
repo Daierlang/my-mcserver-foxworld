@@ -1,4 +1,7 @@
-﻿# Download mods from Modrinth API to E:\酒狐Server\mods
+# [已废弃 / DEPRECATED] 改用 scripts\download-server-mods.ps1（清单驱动 + SHA1 校验 + curl.exe）。
+# 本脚本仅有 29 个硬编码 slug、无 SHA1 校验，且 Invoke-WebRequest 在本机 TLS 损坏环境下会失败。
+# 保留仅作历史参考。
+# Download mods from Modrinth API to E:\酒狐Server\mods
 $ErrorActionPreference = 'Continue'
 $modsDir = $args[0]
 $slugs = @(
