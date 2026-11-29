@@ -1,7 +1,6 @@
 # World data and runtime output
 /world/
-/backups/*
-!/backups/README-BEFORE-RESTORING.txt
+/backups/
 /logs/
 /crash-reports/
 /installer.log
