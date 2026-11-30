@@ -61,16 +61,30 @@ Windows 使用 `py -3 scripts\restore_server_mods.py --manual-dir manual-mods\se
 
 NeoForge 服务端要求连接的客户端也安装 NeoForge；未安装 NeoForge 的原版客户端会在握手阶段被拒绝。因此客户端联机测试必须启动真正的 NeoForge 客户端，普通协议机器人不等同于真实模组客户端。
 
-## 手动部署（当前可用）
+## Docker 部署（Linux）
 
-CI/CD 自动化仍在建设中，当前继续使用人工部署：
+仓库提供 Compose 配置和 Linux 部署脚本：固定版本的 `itzg/minecraft-server` 运行 Minecraft/NeoForge；仓库配置与模组作为只读输入，运行数据独立保存在 `/srv/jiuhu/data`。部署脚本会获取指定 Git ref、恢复并校验模组、预拉镜像、备份数据、更新容器并等待服务端启动完成；启动失败时会尝试恢复数据和上一部署版本。
 
-1. 在服务器控制台执行 `stop`，等待进程完全退出。
-2. 备份云服的 `world/` 和需要保留的服务器本地数据。
-3. 在工作副本中按上文恢复并校验完整的服务端 `mods/`。
-4. 将服务端配置、完整 `mods/` 和启动脚本复制到服务器。不要用整目录同步覆盖云服。
-5. 只在 NeoForge 版本变化时重新安装对应服务端，并确认 `libraries/net/neoforged/neoforge/21.1.267/unix_args.txt` 等启动文件存在。
-6. 启动服务器并检查 `logs/latest.log`。玩家数据、名单、密钥、世界和备份继续由服务器本地维护。
+首次部署前，在目标服务器准备目录并以有 Docker 权限的普通用户操作：
+
+```sh
+sudo install -d -o "$USER" -g "$(id -gn)" /opt/jiuhu
+git clone https://github.com/Daierlang/my-mcserver-foxworld.git /opt/jiuhu/deploy
+cd /opt/jiuhu/deploy
+chmod +x scripts/deploy-server.sh
+```
+
+若迁移现有服务器，先停掉旧服，再把必须保留的世界、玩家资料和管理名单迁移到 `/srv/jiuhu/data`；不要把生产数据放进 Git 工作区。部署脚本要求数据目录已存在且部署用户可写，避免因目录缺失而意外生成空世界；新建空世界时，也需先显式创建该目录。确保容器 UID/GID 与目录权限匹配。第一次执行会检查 25565 端口是否仍被旧服务占用。
+
+部署最新 `main`：
+
+```sh
+./scripts/deploy-server.sh
+```
+
+也可以部署一个已发布的 tag/分支，例如 `./scripts/deploy-server.sh v1.0.0`。备份保留在 `/srv/jiuhu/backups/deploy/`，旧版本保留在 `/opt/jiuhu/releases/`；当前脚本不自动清理它们。部署前务必确认磁盘空间充足。部署脚本会拉取版本，但**不会自动定时运行**；先手动触发，流程稳定后再配置 systemd timer。
+
+这套 Docker 部署尚未在目标 Linux 服务器上实际运行；首次迁移前应确认目标 CPU 架构与 Compose 中固定的镜像 digest 匹配，检查目录权限并确认备份可用。世界、备份、玩家资料及密钥不发布到仓库或镜像。
 
 ## CI/CD（建设中）
 
@@ -101,12 +115,12 @@ python -m unittest discover --start-directory tests --pattern "test_*.py"
 4. 从该客户端连接正在运行的测试服务端，确认握手成功并进入世界；简单移动、交互，并按本次变更测试相关模组功能。测试结束后正常退出客户端，再正常停止服务端。
 5. 记录测试使用的 Minecraft/NeoForge 版本、模组清单状态和失败现象。日志可能含玩家 IP 或其他本地信息，不要未经检查就提交或外传。
 
-后续目标流程：
+生产部署流程：
 
-1. 在本地持续执行上面的真实模组服与客户端联机验收；只有当完整模组包可被稳定、合法地复现，且自动化确实带来价值时，再考虑恢复 CI 服务端冒烟或增加客户端端到端测试。
-2. 规划受保护的手动部署 workflow：触发后需环境审批，部署前备份，只同步明确允许的文件，部署后检查健康状态并保留回滚方式。
+1. 在本地执行上面的真实模组服与客户端联机验收，提交并合并通过 CI 的变更。
+2. 由维护者在服务器上手动运行部署脚本；服务器从公开仓库拉取版本，不通过 GitHub Actions/SSH 直接部署。
 
-自动服务端启动测试、客户端联机测试和自动 CD 当前均未启用；人工测试与人工部署流程仍是当前操作依据。
+自动服务端启动测试和客户端联机测试当前未启用；完整模组服与客户端联机仍由开发者本地验收。Docker 部署脚本已加入仓库，但尚未在目标服务器实跑；完成首次隔离迁移验证前，现有部署方式仍可作为生产回退方案。
 
 流程设计参考：
 
@@ -146,7 +160,7 @@ python -m unittest discover --start-directory tests --pattern "test_*.py"
 
    新克隆仓库后，先运行 `python scripts\restore_server_mods.py --manual-dir manual-mods\server` 获取 Modrinth 模组并从仓库自带目录复制手动分发 JAR，再运行 `python scripts\ci_validate.py --check-local-mods` 校验完整模组包，无需人工下载。
 3. 若变更涉及模组或配置，完成前述本地开服、客户端启动和加入测试。在 Pull Request 中说明改了什么、使用的 Minecraft/NeoForge 版本及测试结果；GitHub CI 只做静态校验，不会替代这些本地测试。
-4. 由维护者审核并负责生产部署。协作者不要直接覆盖生产服务器文件或世界；部署前备份和部署操作按“手动部署”一节执行。
+4. 由维护者审核并负责生产部署。协作者不要直接覆盖生产服务器文件或世界；部署前备份和部署操作按“Docker 部署”一节执行。
 
 ### 客户端内容协作状态
 
