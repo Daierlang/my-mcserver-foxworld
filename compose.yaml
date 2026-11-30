@@ -1,0 +1,37 @@
+name: jiuhu
+
+services:
+  server:
+    image: itzg/minecraft-server:2026.11.1@sha256:d730a1978d4a0e5ae5852784a29e4692864a051a47ba9ef8e43228c9bbafb3e2
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    stop_grace_period: 90s
+    ports:
+      - "25565:25565/tcp"
+      - "24454:24454/udp"
+    environment:
+      EULA: "TRUE"
+      TYPE: NEOFORGE
+      VERSION: "1.21.1"
+      NEOFORGE_VERSION: "21.1.267"
+      INIT_MEMORY: "${INIT_MEMORY:-2G}"
+      MEMORY: "${MEMORY:-6G}"
+      UID: "${MC_UID:-1000}"
+      GID: "${MC_GID:-1000}"
+      ENABLE_RCON: "false"
+      OVERRIDE_SERVER_PROPERTIES: "false"
+      SYNC_SKIP_NEWER_IN_DESTINATION: "false"
+      REMOVE_OLD_MODS: "true"
+      STOP_DURATION: "60"
+      APPLY_EXTRA_FILES: |
+        server.properties</server-properties/server.properties
+        defaultconfigs</extra-defaultconfigs
+        tlm_custom_pack</extra-tlm-custom-pack
+    volumes:
+      - "${MC_DATA_DIR:-/srv/jiuhu/data}:/data"
+      - "./mods:/mods:ro"
+      - "./config:/config:ro"
+      - "./server.properties:/server-properties/server.properties:ro"
+      - "./defaultconfigs:/extra-defaultconfigs:ro"
+      - "./tlm_custom_pack:/extra-tlm-custom-pack:ro"
