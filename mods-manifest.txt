@@ -1,7 +1,7 @@
 # 酒狐服 mods 清单 (Minecraft 1.21.1 + NeoForge 21.1.267)
 # mods/ 目录不入 Git（jar 大且散），恢复方法见 README.md。
 # 格式: 文件名 | SHA1 | 来源说明（Modrinth slug 可拼出 https://modrinth.com/mod/<slug>）
-# 生成日期: 2026-11-27, 共 66 个 jar
+# 生成日期: 2026-11-27, 共 69 个 jar（2026-12-01 +3: 女仆可爱互动本体/扩展补丁1.4.1/更多动画1.6.0）
 
 AdvancedBackups-neoforge-1.21-3.7.1.jar | 3d328e772b19d6d12f4b075cca2120bbcca2b09d | Modrinth: advanced-backups
 appleskin-neoforge-mc1.21-3.0.9.jar | 81cf0e668f991f83ac8820c386fbd6c9c3602246 | Modrinth: appleskin
@@ -69,3 +69,6 @@ touhou_little_maid_spell-1.21.1-1.9.1-neoforge.jar | 1303a2791650f25d0df839c64b3
 voicechat-neoforge-1.21.1-2.6.27.jar | 8aded3a22614a8e1641973623e7817dccea513fa | Modrinth: simple-voice-chat
 waystones-neoforge-1.21.1-21.1.47.jar | 51c3390c2555416979905f9d1b05ebc1a4de29c8 | Modrinth: waystones
 [帕秋莉手册] Patchouli-1.21.1-93-NEOFORGE.jar | 5413bb9b8fc35ebe46b06b48bf9afafbd8471140 | Modrinth: patchouli
+maid_cute_activity-1.21.1-neoforge-1.0.3.1.jar | 6ee7f89df69e73ff1242d9f4524e510983de7e13 | 女仆可爱互动本体-蓝奏云(作者发布,B站BV1oUx368Ebi简介,非Modrinth手动件,2026-12-01)
+maid_cute_activity_patch-1.4.1-1.21.jar | bf6049502a46062304f8028d95b4e9918d0943b0 | 女仆可爱互动扩展补丁1.4.1-夸克网盘(作者发布,pan.quark.cn/s/62b2a595ad32 pwd=Py3q,MD5 138222c9e1bcf4d995d2f57569f33def 验证一致,非Modrinth手动件,2026-12-01)
+moreanimation-1.21.1-neoforge-1.6.0.jar | 088f9f2d26e62ecde60ff743ed74de036d393ef5 | 更多动画MoreAnimation-1.6.0-CurseForge(winefoxmoreanimation,fileID 9361252,mediafilez.forgecdn.net 直链,MIT,非Modrinth手动件,2026-12-01)
