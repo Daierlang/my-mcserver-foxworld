@@ -1,0 +1,10 @@
+# Shell 脚本固定 LF：在 Windows（core.autocrlf=true）上检出后若以 CRLF 提交，
+# Linux 端 ./start.sh 会报 bad interpreter: /usr/bin/env bash^M
+*.sh text eol=lf
+
+# 二进制资源不做换行转换
+*.jar binary
+*.zip binary
+*.litematic binary
+*.png binary
+*.ogg binary
