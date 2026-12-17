@@ -1,0 +1,10 @@
+#允许空闲女仆随机显示太阳彩虹或问号，仅为视觉装饰。
+enableRandomMoodVisuals = true
+#每只女仆每1200刻检查一次，太阳和彩虹与问号合计触发概率，单位百分比。
+# Default: 10
+# Range: 0 ~ 100
+randomMoodVisualChancePercent = 10
+#主人击杀生物时，其实际最大生命值严格超过此值才请求吃惊表情；包含已生效的属性修正。
+# Default: 100
+# Range: 1 ~ 1024
+chijingKillMaxHealthThreshold = 100

@@ -1,0 +1,91 @@
+[grooming]
+	#旧配置，仅供首次迁移；运行中采用世界 serverconfig/moreanimation-grooming-server.toml
+	enableAutoGroomRequest = true
+	#旧配置，仅供首次迁移；运行中采用世界 serverconfig/moreanimation-grooming-server.toml
+	# Default: 1
+	# Range: 1 ~ 60
+	autoGroomRequestCheckIntervalMinutes = 1
+	#旧配置，仅供首次迁移；运行中采用世界 serverconfig/moreanimation-grooming-server.toml
+	# Default: 50
+	# Range: 0 ~ 100
+	autoGroomRequestChancePercent = 50
+
+[sit]
+	#坐着时动作尝试间隔（秒）
+	# Default: 60
+	# Range: 1 ~ 3600
+	intervalSeconds = 60
+	#坐着时每次尝试触发概率（0~1）
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	chance = 0.2
+	#坐着动作：come2
+	come2 = true
+	#坐着动作：ha
+	ha = true
+	#坐着动作：tastetail（吃尾巴）
+	tastetail = true
+	#坐着动作：自己拉耳朵
+	selfpullear = true
+
+[interaction]
+	#未在终端单独设置的女仆是否允许自动摸头；终端设置优先（默认关闭）
+	autoPetDefault = false
+	#未在终端单独设置的女仆是否允许自动拥抱；终端设置优先（默认关闭）
+	autoHugDefault = false
+	#女仆主人靠近时是否自动行礼（不影响终端手动播放行礼）
+	enableOwnerApproachBow = true
+
+[winefox]
+	#酒狐生命值低于 20% 时是否变为狐狸形态（全局开关）
+	lowHealthFoxForm = true
+
+[injured]
+	#单次受到至少多少点最终伤害时播放重伤倒地动画（无冷却）
+	# Default: 10.0
+	# Range: 0.1 ~ 2048.0
+	damageThreshold = 10.0
+
+[stand]
+	#站着时动作尝试间隔（秒）
+	# Default: 60
+	# Range: 1 ~ 3600
+	intervalSeconds = 60
+	#站着时每次尝试触发概率（0~1）
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	chance = 0.2
+	#站着动作：circledance
+	circledance = true
+	#站着动作：!??!
+	question = true
+	#站着动作：侧头看，左右各一半概率
+	leanLook = true
+	#站着动作：自己拉耳朵
+	selfpullear = true
+	#站着动作：鼓掌
+	achievementClap = true
+	#站着动作：恐惧
+	terrified = true
+
+[sleep]
+	#睡觉时动作尝试间隔（秒）
+	# Default: 60
+	# Range: 1 ~ 3600
+	intervalSeconds = 60
+	#睡觉时每次尝试触发概率（0~1）
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	chance = 0.2
+	#睡觉动作：come
+	come = true
+	#睡觉动作：sleep2
+	sleep2 = true
+	#睡觉动作：situp
+	situp = true
+
+[crying]
+	#连续受伤实际生命损失累计阈值，范围10～100，默认20。
+	# Default: 20.0
+	# Range: 10.0 ~ 100.0
+	cryDamageThreshold = 20.0

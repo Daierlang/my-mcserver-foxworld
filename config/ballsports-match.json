@@ -1,0 +1,41 @@
+{
+  "configVersion": 4,
+  "sports": {
+    "pingpong": {
+      "default_best_of": 3,
+      "default_target_points": 11,
+      "match_start_prep_seconds": 10,
+      "game_break_switch_seconds": 10,
+      "mid_game_switch_seconds": 10,
+      "stamina_enabled": true,
+      "stamina_drain_percent": 100,
+      "refill_stamina_between_games": false,
+      "allow_auto_hand": true,
+      "allow_auto_tilt": true,
+      "allow_auto_side": true,
+      "allow_auto_power": true,
+      "pingpong_normal_shot_speed_pct": 100,
+      "pingpong_ultimate_shot_speed_pct": 100
+    },
+    "badminton": {
+      "default_best_of": 3,
+      "default_target_points": 21,
+      "match_start_prep_seconds": 10,
+      "game_break_switch_seconds": 10,
+      "mid_game_switch_seconds": 10,
+      "stamina_enabled": true,
+      "stamina_drain_percent": 100,
+      "refill_stamina_between_games": false,
+      "allow_auto_power": true
+    }
+  },
+  "disableMaidGuiDuringMatch": false,
+  "mahjong": {
+    "aiActionSpeedPercent": 100,
+    "muteMaidVoice": true,
+    "hideHandsFromSpectators": false,
+    "wageringEnabled": false,
+    "scoreMultiplierPercent": 100,
+    "mcrEightFanMin": true
+  }
+}
