@@ -1,0 +1,536 @@
+#女仆可爱活动补丁(Maid Cute Activity Patch)配置
+[compat]
+	#修复「坐在森罗厨房椅子上的女仆被 CarryOn 抱起后消失」的兼容补丁(默认 false)。
+	#原理：CarryOn 抱起实体前会调用 stopRiding()，而 maid_cute_activity 的一起开饭事件
+	#会取消坐着的女仆的下座事件，导致 CarryOn 存下一份空的实体数据。开启后，补丁会在
+	#CarryOn 抱起期间放行该下座事件，让抱起/放下流程正常完成。
+	#maid_cute_activity 1.0.1 已本体修复此问题，故默认关闭；
+	#仅当使用未修复该 bug 的旧版 maid_cute_activity 时才需要改为 true。
+	fixCarryOnSeatedMaid = false
+	#随机睡姿(默认 true)：女仆睡觉时随机换用 moresleep2~6 睡姿之一，
+	#移植自酒狐更多动画(moreanimation)的同名机制。
+	#同时安装 moreanimation 时本功能自动失效，由 moreanimation 负责。
+	randomSleepPoseEnabled = true
+	#女仆之梦软联动(默认 true)：用碗右键女仆查看愿望时，
+	#如果女仆还在显示其他对话气泡，立刻清空这些气泡以展示愿望气泡。
+	#仅在安装女仆之梦(solmaiddream)时生效。
+	solMaidDreamWishBubbleEnabled = true
+	#女仆之梦软联动(默认 true)：每天女仆愿望刷新时，在聊天栏用青色字提醒主人
+	#"女仆产生了新的愿望，记得给女仆喂食哦~"。仅在安装女仆之梦时生效。
+	solMaidDreamWishNotifyEnabled = true
+
+#紧急修复手段
+[fix]
+	#用糖右键女仆：把她的基础移动速度重置为 0.7(默认 true)。
+	#maid_cute_activity 的一些事件会把女仆基础移速临时置 0 再恢复；特定操作会导致
+	#恢复没有执行，女仆移速永久为 0 走不动路。本选项提供一个紧急修复手段。
+	#注意：请在女仆没有进行互动事件(空闲状态)时使用。
+	sugarResetMaidSpeed = true
+
+#功能移植
+[feature]
+
+	#酒狐模型与闭眼
+	[feature.winefox]
+		#酒狐(wine_fox)模型的女仆低血量时永远保持人形、不变成狐狸(默认 true)。
+		#移植自酒狐更多动画(moreanimation)的同名功能。
+		#注意：当同时安装了 moreanimation 时，本功能自动失效，由 moreanimation 的
+		#全局配置/单个女仆形态设置负责，避免两个 mod 争抢同一动画槽位。
+		winefoxKeepHuman = true
+		#除 wine_fox 外同样需要保持人形的模型 id 子串列表(默认 change_maid 模型包的
+		#四个狐狸形态模型)。这些模型的形态切换在 parallel1 槽位(骨骼名同为 AllBody/FOX)。
+		#按子串匹配模型 id，例如 change_maid:fox_momo 命中 fox_momo。
+		winefoxKeepHumanExtraModels = ["my__maid", "winfox__magic", "fox_momo", "bluefox"]
+		#播放喝酒(he_jiu)动画时，为缺少 biyan(闭眼)骨骼的酒狐类模型注入该组件(默认 true)，
+		#使闭眼表情在这些模型上也能显示。范围：基础酒狐 + 酒狐变体 + 下方额外列表，
+		#与 winefoxKeepHuman 的范围语义一致但独立配置。
+		#注意：注入的闭眼组件贴图 UV 取自 winefox_tactics 布局，贴图布局不同的
+		#模型(如 128x128 贴图)上闭眼遮罩可能显示异常。
+		drinkWineBiyanInject = true
+		#除 wine_fox 系列外同样需要注入 biyan(闭眼)组件的模型 id 子串列表
+		#(默认与 winefoxKeepHumanExtraModels 相同的四个模型)。
+		#按子串匹配模型 id，例如 change_maid:fox_momo 命中 fox_momo。
+		drinkWineBiyanInjectExtraModels = ["my__maid", "winfox__magic", "fox_momo", "bluefox"]
+
+	#饮食与成长
+	[feature.growth]
+		#女仆吃食物的食欲增长从固定 +2 改为按食物营养值(hunger 值)增加(默认 true)。
+		#例如苹果 +4、熟猪排 +8；debuff 食物/诱导食物的增量仍按 maid_cute_activity 的
+		#原配置。改回 false 即恢复 maid_cute_activity 原版的固定增长。
+		foodGainByNutrition = true
+		#手持食物右键直接喂给女仆吃(默认 true)，移植自女仆之梦(solmaiddream)。
+		#不带原 mod 的食物黑名单：任何带食物属性的物品都可以喂；
+		#仅在未安装女仆之梦时生效——同时安装时让位给女仆之梦自己的机制。
+		feedMaidWithFoodEnabled = true
+		#空闲工作模式且处于工作时段(WORK)的女仆周期性获得经验(默认 true)。
+		idleWorkXpEnabled = true
+		#每隔多少秒给空闲且处于工作时段的女仆加一次经验(秒，默认 1)
+		# Default: 1
+		# Range: 1 ~ 3600
+		idleWorkXpIntervalSeconds = 1
+		#每次给空闲且处于工作时段的女仆增加的经验点数(默认 3)
+		# Default: 3
+		# Range: 1 ~ 1000
+		idleWorkXpAmount = 3
+
+	#撒娇请求与冷却
+	[feature.requests]
+		#摸头/抱抱/梳尾巴三项请求共用同一个冷却(默认 false)：
+		#冷却时间到之前只能触发其中一项。开启后 maid_cute_activity 的
+		#maidRequestPetHead/Hug/TailBrushCooldownSeconds 三项配置失效，
+		#以本补丁的 maidRequestSharedCooldownSeconds 为准。
+		#maid_cute_activity 1.0.1 已自带共享触发间隔(maidRequestTriggerIntervalSeconds)，
+		#故默认关闭；仅当需要覆盖新版的间隔机制时才开启。
+		maidRequestSharedCooldownEnabled = false
+		#三项请求共用冷却的时长(秒，默认 60)
+		# Default: 60
+		# Range: 0 ~ 3600
+		maidRequestSharedCooldownSeconds = 60
+		#把持续型事件的冷却改为从事件结束时起算(默认 true)。
+		#覆盖：上床休息(goToBed)、互动请求(摸头/抱抱/梳尾巴/卖萌)、乞求食物(begFood)、
+		#到你身边睡觉(sleepWithYou)、陪伴主人(companion)、打雷求安慰(thunderComfort)、
+		#铃铛乞求(bellBeg)。
+		#原版在事件触发时就起算冷却，长事件结束后几乎没有冷却间隔；
+		#改后每次事件结束才起算冷却。false = 恢复原版行为。
+		cooldownFromEventEnd = true
+		#撒娇工作模式白名单(默认 true)：求摸头/求抱抱/求梳尾巴只在女仆当前工作模式
+		#的 uid 出现在 maidRequestTaskWhitelist 列表中时才能触发。
+		#开启后 maid_cute_activity 1.0.1 的「只在空闲模式撒娇」配置失效，由本白名单接管。
+		#改为 false 即恢复新版原版的空闲模式判定。
+		maidRequestTaskWhitelistEnabled = true
+		#允许撒娇的工作模式 uid 列表。默认包含 TLM 原版除攻击/弓兵/弩兵/弹幕攻击/
+		#三叉戟攻击/游戏外的全部模式，以及女仆魔源(maid_mana_source)的魔源模式、
+		#女仆实用工作(maid_useful_task)的伐木模式。
+		#判定只按 uid 字符串比对，未安装附属 mod 时对应条目自然不命中，不会报错。
+		maidRequestTaskWhitelist = ["touhou_little_maid:idle", "touhou_little_maid:farm", "touhou_little_maid:sugar_cane", "touhou_little_maid:melon", "touhou_little_maid:cocoa", "touhou_little_maid:honey", "touhou_little_maid:grass", "touhou_little_maid:snow", "touhou_little_maid:feed", "touhou_little_maid:shears", "touhou_little_maid:milk", "touhou_little_maid:torch", "touhou_little_maid:feed_animal", "touhou_little_maid:fishing", "touhou_little_maid:extinguishing", "maid_mana_source:mana_source", "maid_useful_task:maid_tree"]
+
+	#低心情
+	[feature.low_heart]
+		#心情值低于 maid_cute_activity 的 heartLowThreshold 时(默认 true)：
+		#女仆不再对主人打招呼(脱离孤独时的欢迎气泡)，吃诱惑食物/普通食物不再说气泡对话，
+		#高睡眠台词与高食欲台词也不再会说(debuff 食物台词与低睡眠/低食欲/低心情台词不受影响)。
+		lowHeartSpeechSuppression = true
+		#心情低于 heartLowThreshold 的女仆不再和其他女仆说话(默认 true)，
+		#只跳过台词气泡；与其他女仆相处的心情变化机制(addHeart)照常执行。
+		lowHeartOtherMaidSpeechEnabled = true
+		#心情值低于 maid_cute_activity 的 heartLowThreshold 时，女仆不再播放受伤/死亡以外的
+		#语音(默认 true，参照禁言棍机制扩展：与禁言棍的时间窗互不干扰，两者任一成立即禁言)。
+		lowHeartSilent = true
+		#心情低于 maid_cute_activity 的 heartLowThreshold 时，女仆的嘴长期保持下弯(默认 true)，
+		#使用潜行动画同款的嘴部翻转(Mouth_smile2/weixiao 骨骼旋转 180 度)；
+		#仅对带这两个骨骼的模型(如酒狐)生效，其他模型自动忽略；
+		#闹别扭/强迫摸头等更高优先级的面部表情会暂时盖住它。
+		lowHeartFrownEnabled = true
+		#心情低于 maid_cute_activity 的 heartLowThreshold 时，抑制女仆自主发起的普通梳毛请求(默认 true)：
+		#BrushRequestHandler.tryTrigger 不再触发。设为 false 可恢复原版自主请求。
+		lowHeartBrushRequestSuppression = true
+		#心情低于 maid_cute_activity 的 heartLowThreshold 时，女仆拒绝玩家主动发起的普通梳毛(默认 true)：
+		#BrushHandler.startWalk 被取消并说一句红色拒绝台词。设为 false 可恢复原版梳毛。
+		lowHeartBrushRefusal = true
+		#心情低于 maid_cute_activity 的 heartLowThreshold 时，女仆拒绝快捷键梳尾巴(默认 true)：
+		#不进入梳尾巴模式，改说一句红色拒绝台词(6 选 1)。
+		lowHeartTailBrushBlockEnabled = true
+		#低心情喂食无反馈(默认 true)：心情低于 heartLowThreshold 时，主人喂食不再播放
+		#喂食反馈动画、进食台词与回血爱心粒子；食物本身的回血/心情/食欲效果不受影响。
+		lowHeartFeedFeedbackSuppression = true
+
+	#心情危机事件
+	[feature.heart_crisis]
+		#心情归零逃离事件中不再将血量强制设为 30% 上限(默认 false)：
+		#开启后逃离事件完全不改动女仆血量。
+		#注意：开启本项时，下面的「强制 30% 血量仅降不升」配置不生效。
+		escapeNoHealthSet = false
+		#心情归零逃离事件中的「强制血量 = 30% 上限」，改为仅当当前血量
+		#高于 30% 时才生效(默认 true)：血量高于 30% 时照旧压到 30%，低于 30% 时保持原血量，
+		#不再被强制抬血。改回 false 即恢复 maid_cute_activity 原版的无条件设置。
+		#注意：必须关闭上面的「心情归零逃离时不再将血量=30%」配置，本配置才会生效。
+		#(打雷求安慰事件已固定为不设血)
+		onlyReduceHealthToThirtyPercent = true
+		#绝望机制(默认 true)：女仆心情持续为 0 足够时长后进入绝望——说红色台词
+		#(聊天栏对主人无限距离可见)，空闲时持续播放 sad 动画；绝望状态持续 1 分钟
+		#心情仍为 0 则女仆立刻死亡(死亡消息：【XX不想活了】)。心情恢复到 0 以上即退出。
+		despairEnabled = true
+		#绝望：心情为 0 需要持续的时长(秒，默认 300 即 5 分钟，最小 10，最大 3600)。
+		# Default: 300
+		# Range: 10 ~ 3600
+		despairZeroHeartDurationSeconds = 300
+		#绝望：进入绝望后心情仍为 0 的死亡倒计时时长(秒，默认 60 即 1 分钟，最小 10，最大 3600)。
+		#倒计时期间每隔 10 秒向主人无视距离(跨维度)重复发送绝望对话。
+		# Default: 60
+		# Range: 10 ~ 3600
+		despairDeathCountdownSeconds = 60
+		#崩溃消失机制(默认 true)：女仆心情/食欲/睡眠三值同时归零立刻说红色警示台词
+		#(聊天栏对主人无限距离)；三值持续为 0 到达时长后立刻死亡，死亡消息为
+		#{女仆名}决定从世界上永远消失，且墓碑中没有女仆胶片(无法复活)。
+		breakdownVanishEnabled = true
+		#崩溃消失：三值持续为 0 的死亡倒计时时长(秒，默认 60，最小 10，最大 3600)。
+		# Default: 60
+		# Range: 10 ~ 3600
+		breakdownVanishDurationSeconds = 60
+
+	#感恩
+	[feature.gratitude]
+		#感恩机制(默认 true)：女仆心情维持 90 以上足够时长后获得永久正面效果【感恩】，
+		#心情一旦低于 90 立刻消失；感恩期间主人每满足一次撒娇请求(摸头/抱抱/摸尾巴)，
+		#主人获得礼物列表中的随机道具。
+		gratitudeEnabled = true
+		#感恩：心情需要维持 90 以上的时长(秒，默认 300 即 5 分钟，最小 10，最大 3600)。
+		# Default: 300
+		# Range: 10 ~ 3600
+		gratitudeDurationSeconds = 300
+		#感恩：满足撒娇请求时赠礼的概率(百分比，默认 30，0~100)。
+		#未命中时不发礼物，且台词保持 maid_cute_activity 原版的感谢台词。
+		# Default: 30
+		# Range: 0 ~ 100
+		gratitudeGiftChancePercent = 30
+		#感恩赠礼：满足摸头/抱抱/摸尾巴请求后，多少秒触发 mca startGift(默认 3)。
+		# Default: 3
+		# Range: 0 ~ 3600
+		gratitudeGiftDelaySeconds = 3
+		#感恩赠礼：主人需在女仆多少格内才会进入赠礼流程(默认 24，与 mca 夜袭赠礼一致)。
+		# Default: 24.0
+		# Range: 1.0 ~ 24.0
+		gratitudeGiftRange = 24.0
+		#感恩礼物列表，每行格式 "namespace:path:weight"(道具 id + 权重)，
+		#每个道具的获得概率 = 权重 / 全部权重之和；无效条目会被跳过。
+		#列表可直接在 Configured 配置界面中增删改。
+		gratitudeGiftList = ["minecraft:netherite_scrap:1", "minecraft:diamond:5", "minecraft:name_tag:5", "minecraft:lapis_lazuli:15", "minecraft:redstone:15", "minecraft:gold_ingot:15", "minecraft:iron_ingot:30", "minecraft:coal:50", "maid_cute_activity_patch:winefox_dumpling:100"]
+
+	#死亡与复活
+	[feature.death_revive]
+		#女仆被主人杀死后复活会进入闹别扭状态(默认 true)：心情变为 10，
+		#无法交互、原地发抖播放抱头/gamelost 动画、三值冻结，并周期性说红色气泡台词。
+		#退出：3 秒内攻击 5 次 / 单次 8 点以上伤害 / 扇巴掌动画结束 / 掐死或拉耳朵后放下。
+		resentmentOnKilledByOwner = true
+		#非主人攻击死亡的女仆复活后进入求安慰事件(默认 true)：
+		#以正常速度走向主人、播抱头动画、周期说粉色求安慰台词，
+		#主人摸头/拥抱后冒心形粒子结束(无衍生陪睡事件)。与“被主人杀死→闹别扭”相对。
+		comfortOnRevive = true
+		#女仆转成物品(死亡变胶片、魂符收取、相机拍照)再还原时保留自定义命名(默认 true)。
+		#TLM 的还原路径只调用 readAdditionalSaveData，而命名是 Entity.load 才读取的
+		#基础字段，导致女仆死亡复活后名字被重置；开启后补丁在还原时把命名重新应用回去。
+		filmKeepCustomName = true
+
+	#对话与语音
+	[feature.dialogue_voice]
+		#恢复旧版的聊天栏对话播报(默认 true)：女仆可爱活动的气泡台词同时发送到聊天栏。
+		#当前版本 maid_cute_activity 的所有 broadcastMessage 均为空实现(聊天播报被移除)，
+		#本开关挂在气泡漏斗上统一恢复，含红色/粉色台词。
+		dialogueToChatEnabled = true
+		#对话播报给女仆周围多少格内的玩家(默认 20 格)
+		# Default: 20.0
+		# Range: 1.0 ~ 64.0
+		dialogueToChatRange = 20.0
+		#聊天栏台词前是否带上说话女仆的名字(<名字> 台词)(默认 true)，
+		#多只女仆时方便区分谁在说话
+		dialogueToChatShowName = true
+		#被玩家攻击的受伤语音取消冷却(默认 true)：原版 TLM 对玩家攻击的语音
+		#有 6 秒冷却(冷却中受击不出声)，其他伤害来源无冷却；开启后两者一致，都无冷却。
+		playerHurtVoiceNoCooldown = true
+		#被玩家攻击语音的播放概率(百分比，默认 100)。
+		#该语音不受 TLM 原版声音频率选项(单只女仆设置 × 全局设置)影响，
+		#由本配置单独控制；100 = 每次都播。
+		# Default: 100
+		# Range: 0 ~ 100
+		playerHurtVoiceChancePercent = 100
+		#动作音效不受女仆声音频率机制影响，100% 播放(默认 true)。
+		#TLM 的声音频率(单只女仆设置 × 全局设置)会随机丢弃 maid 音效；
+		#开启后以下动作音效始终播放：铲子拍扁的哐声(maid_hit)、
+		#老吴姿态/护食的哈气(maid_haiqi)、掐死与拎尾巴期间的拉弦音(maid_loading_middle0~4)。
+		actionSoundAlwaysPlayEnabled = true
+
+	#酒意系统
+	[feature.wine]
+		#女仆饮用酒类时心情增加值(默认 5，0~100)。
+		#酒类 = 本补丁的葡萄酒 + 森罗酒馆的全部酒饮。
+		# Default: 5
+		# Range: 0 ~ 100
+		wineHeartBonus = 5
+		#女仆饮用酒类时酒数值增加值(默认 10，0~100)。酒数值在状态屏/翡翠中显示。
+		# Default: 10
+		# Range: 0 ~ 100
+		wineStatGain = 10
+		#酒数值低阈值(默认 30，0~100)：低于此值时女仆自行从背包取酒饮用。
+		# Default: 30
+		# Range: 0 ~ 100
+		wineLowThreshold = 30
+		#酒数值高阈值(默认 70，0~100)：状态屏酒数值条上的高阈值刻度线。
+		# Default: 70
+		# Range: 0 ~ 100
+		wineHighThreshold = 70
+		#酒数值衰减间隔(秒，默认 60，最小 1，最大 3600)：每隔此时长酒数值下降一次。
+		# Default: 60
+		# Range: 1 ~ 3600
+		wineDecayIntervalSeconds = 60
+		#酒数值每次衰减量(默认 2，0~100)。
+		# Default: 2
+		# Range: 0 ~ 100
+		wineDecayAmount = 2
+		#酒意达到高阈值时，女仆模型以脚底中心为轴前后缓慢晃动(默认 true，
+		#幅度正负 5 度，3 秒一个来回)。
+		wineSwayEnabled = true
+		#中酒意(低阈值~高阈值之间)时女仆自动饮酒的间隔(秒，默认 120，即 2 分钟)。
+		#低酒意时固定每 10 秒一次，不可调。
+		# Default: 120
+		# Range: 1 ~ 7200
+		wineDrinkIntervalMidSeconds = 120
+		#高酒意(>=高阈值)时女仆自动饮酒的间隔(秒，默认 240，即 4 分钟)。
+		# Default: 240
+		# Range: 1 ~ 7200
+		wineDrinkIntervalHighSeconds = 240
+		#醉倒睡觉(把醉倒女仆公主抱放到女仆床/酒狐毛制女仆床上)期间，
+		#酒意的下降速率(点/分钟，默认 10)，此衰减替代常规衰减(不叠加)。
+		#酒意低于高阈值时醉倒睡觉结束，按当前日程决定去留。
+		# Default: 10
+		# Range: 1 ~ 100
+		wineSleepDecayPerMinute = 10
+		#高酒意女仆自行寻找箱子睡觉的搜索范围(格，默认 8，1~32)。
+		# Default: 8
+		# Range: 1 ~ 32
+		boxSleepSearchRange = 8
+		#高酒意女仆自行触发箱上睡觉的检查间隔(秒，默认 120，10~3600)。
+		# Default: 120
+		# Range: 10 ~ 3600
+		boxSleepIntervalSeconds = 120
+		#每次检查自行触发箱上睡觉的概率(默认 0.3，0~1)。
+		# Default: 0.3
+		# Range: 0.0 ~ 1.0
+		boxSleepChance = 0.3
+
+	#偷酒
+	[feature.wine_steal]
+		#偷酒事件(默认 true)：女仆未持有任何酒且酒意低于低阈值时，
+		#潜行走向附近放有酒的容器偷取 1 份。潜行过程中酒被抢先取走则直接中断，
+		#被攻击则击落偷得的酒。
+		wineStealEnabled = true
+		#偷酒事件成功后的冷却时间(秒，默认 60，最小 60)。
+		# Default: 60
+		# Range: 60 ~ 3600
+		wineStealCooldownSeconds = 60
+		#偷酒事件搜索有酒容器的范围(格，默认 10)。
+		# Default: 10
+		# Range: 1 ~ 64
+		wineStealRange = 10
+		#偷酒事件期间女仆的移动速度倍率，女仆移动速度 × 倍率(默认 0.5，最小 0.1，最大 2.0)。
+		#参考偷铃铛的 bellStealSpeedMultiplier。
+		# Default: 0.5
+		# Range: 0.1 ~ 2.0
+		wineStealSpeedMultiplier = 0.5
+		#偷酒事件中被主人攻击后的惊慌时长(秒，默认 5，最小 1，最大 60)：
+		#game_lost 动画原地转圈持续该时长后事件才算结束。
+		#参考偷铃铛的 bellStealPanicDurationSeconds。
+		# Default: 5
+		# Range: 1 ~ 60
+		wineStealPanicDurationSeconds = 5
+
+	#铃铛与偷铃铛
+	[feature.bell]
+		#酒狐合金铃铛属性翻倍失效修复(默认 true)：修复收入魂符再放/CarryOn 抱放/
+		#退出重进存档后血量与攻击翻倍还原的问题(原实现用临时修饰符+运行期集合防重，
+		#重载后集合残留导致永不重挂)。开启后按属性真实状态兜底补挂永久修饰符。
+		alloyBellPersistFix = true
+		#酒狐合金铃铛声音的播放概率(百分比，默认 100)。
+		#佩戴合金铃铛的女仆走路/游泳时的循环铃响与受击铃响，脱离 TLM 的
+		#声音频率机制(单只女仆设置 × 全局设置)，由本配置单独控制；100 = 每次都播。
+		# Default: 100
+		# Range: 0 ~ 100
+		alloyBellSoundChancePercent = 100
+		#铃铛被摘走的酒狐女仆(bow 隐藏状态)会试图从附近的箱子/零食柜偷回铃铛(默认 true)。
+		#搜索范围沿用 maid_cute_activity 的 selfRelianceSearchRange；找到后女仆
+		#以潜行动画走过去，取出 1 个酒狐铃铛并复原蝴蝶结(消除虚弱、清持久化)；
+		#进行中若触发其他独占事件会立即中止；每次尝试后 60 秒冷却。
+		bellStealEnabled = true
+		#偷铃铛：女仆探测含铃铛容器(含零食柜)以触发事件的范围(默认 8.0，最小 1.0，最大 64.0)。
+		# Default: 8.0
+		# Range: 1.0 ~ 64.0
+		bellStealSearchRange = 8.0
+		#偷铃铛：悄悄走向容器时的速度倍率，女仆基础移动速度 × 该值(默认 0.5，最小 0.1，最大 1.0)。
+		# Default: 0.5
+		# Range: 0.1 ~ 1.0
+		bellStealSpeedMultiplier = 0.5
+		#偷铃铛：事件再次触发的冷却(秒，默认 60，最小 1，最大 3600)。
+		# Default: 60
+		# Range: 1 ~ 3600
+		bellStealCooldownSeconds = 60
+		#偷铃铛：事件中被玩家攻击后的惊慌总时长(秒，默认 4，最小 1，最大 60)。
+		#惊慌时播放的 game_lost 动画时长与惊慌时长一致，无需单独配置。
+		# Default: 4
+		# Range: 1 ~ 60
+		bellStealPanicDurationSeconds = 4
+
+	#梳尾巴
+	[feature.tail_brush]
+		#梳尾巴模式(快捷键进入)中刷子长按倒经验(默认 true)。
+		#梳尾巴时长按刷子右键：播放与原版长按刷沙子一致的动作与音效，
+		#女仆存着的经验持续变成经验球朝你抛出(每 5 tick 一跳，首跳 1 点，
+		#每跳 +1 线性增长)，经验倒空也不完结——不松手就一直刷；松手即停。
+		#倒经验期间女仆每 5 秒说一句粉色台词。
+		#开启后刷子长按不再获得酒狐毛，刷子的清沙子功能随之移除。
+		tailBrushBrushXpEnabled = true
+		#梳尾巴动作(快捷键进入，女仆背对玩家)期间抑制撒娇(求摸头/求抱抱/求梳尾巴)、
+		#到你身边睡觉、陪伴主人、乞求食物(askFood)事件的触发，以及“抱住自己尾巴顺毛”
+		#(cleanwb)随机动画(默认 true)，保证梳尾巴动作流畅不被打断。
+		#(同方法的卖萌请求也一并跳过)
+		tailBrushSuppressEventsEnabled = true
+		#梳尾巴期间的新互动(默认 true)：梳尾巴的那个人用打火石右键女仆，
+		#女仆立刻退出梳尾巴并被点燃 20 秒，期间参考原版牛羊受击逻辑乱跑、
+		#每 3 秒说一句粉色着火台词；火焰熄灭(烧完/遇水/下雨)后停止逃跑并说黑色“得救了...”。
+		#火焰是否造成伤害由 tailBrushIgniteBurnDamage 单独控制。
+		tailBrushIgniteBurnEnabled = true
+		#点燃尾巴是否实际造成伤害(默认 false = 不掉血，只留着火视觉/逃跑/台词)。
+		#开启后女仆会受到真实的火焰伤害(可能被烧死)。注意：抗火也无法免疫该伤害。
+		tailBrushIgniteBurnDamageEnabled = false
+		#点燃尾巴的燃烧时长(秒，默认 20)。燃烧结束(烧完/遇水/下雨)后停止逃跑并播放顺毛动画。
+		# Default: 20
+		# Range: 1 ~ 600
+		tailBrushIgniteBurnSeconds = 20
+		#梳尾巴期间的新互动(默认 true)：梳尾巴的那个人用烟花火箭右键女仆，
+		#消耗火箭让女仆按原版火箭的运动学飞天(高度与飞行时长一致)，
+		#到顶爆出烟花特效。不生成火箭实体，只保留效果。
+		tailBrushFireworkFlyEnabled = true
+		#飞天爆炸是否实际造成伤害(默认 false = 不掉血)。
+		#开启后带星火箭的爆炸按原版规则对周围造成真实伤害。
+		tailBrushFireworkExplosionDamageEnabled = false
+		#飞天落地必定触发倒置卡地(默认 true)：女仆本次飞行落地时不再受摔落伤害，
+		#而是必定进入摔落卡地状态(倒插入地，右键解救)。关闭后落地按原版规则结算摔落伤害。
+		tailBrushFireworkLandStuckEnabled = true
+
+	#睡眠与床
+	[feature.sleep_bed]
+		#玩家使用床睡觉跳过夜晚时，正在床上睡觉的女仆睡眠值直接回满 100(默认 true)。
+		nightSkipFullSleepEnabled = true
+		#go to bed 坐姿解除(默认 true)：女仆因 go to bed 事件(睡眠值低)在床边坐下时，
+		#主人对她抱抱或摸头可以让她脱离坐姿(结束 go to bed 事件)，并睡眠值 +5。
+		#女仆会说一句粉色台词(6 选 1)。
+		goToBedSitReleaseEnabled = true
+
+	#摔落卡地
+	[feature.fall_stuck]
+		#摔落卡地(默认 true)：女仆受到足够高度的摔落伤害时，有概率免疫伤害并
+		#头朝下半身插入地面无法行动(高优先级抑制其他事件)，主人右键解救(鸡下蛋音效)。
+		fallStuckEnabled = true
+		#摔落卡地：触发所需的最小摔落高度(格，默认 7，最小 1，最大 100)。
+		# Default: 7.0
+		# Range: 1.0 ~ 100.0
+		fallStuckMinDistance = 7.0
+		#摔落卡地：触发概率(百分比，默认 30，0~100)。
+		# Default: 30
+		# Range: 0 ~ 100
+		fallStuckChancePercent = 30
+		#摔落卡地：主人超过多少秒没有拔出女仆时，女仆自行结束卡地状态(秒，默认 60，1~3600)。
+		# Default: 60
+		# Range: 1 ~ 3600
+		fallStuckAutoReleaseSeconds = 60
+
+	#捉迷藏
+	[feature.hide_seek]
+		#捉迷藏(默认 true)：手持酒狐毛右键女仆邀请玩捉迷藏，答应后女仆冒烟传送至
+		#主人附近进入仙人掌伪装(hide)，动作栏倒计时结束自动解除。
+		hideSeekEnabled = true
+		#捉迷藏：女仆传送的最小水平距离(格，默认 10，1~128)。
+		#实际距离在最小与最大距离之间随机。
+		# Default: 10
+		# Range: 1 ~ 128
+		hideSeekMinDistance = 10
+		#捉迷藏：女仆传送的最大水平距离(格，默认 32，1~128)。
+		# Default: 32
+		# Range: 1 ~ 128
+		hideSeekRange = 32
+		#捉迷藏：倒计时秒数(默认 60，10~600)，结束后自动解除 hide。
+		# Default: 60
+		# Range: 10 ~ 600
+		hideSeekDurationSeconds = 60
+
+	#恶作剧
+	[feature.mischief]
+		#调皮女仆恶作剧(默认 true)：拥有"调皮"标签的女仆会偷袭主人、偷窃主人或翻找附近的容器，
+		#三种行为各有独立开关、几率与冷却；心情低于 heartLowThreshold 时不触发。
+		#酒意高于 70 时，每多 1 点给三类事件各 +0.01 几率（最终封顶 1）。
+		mischiefEnabled = true
+		#偷袭主人独立开关(默认 true)。
+		mischiefSneakAttackEnabled = true
+		#翻容器独立开关(默认 true)。
+		mischiefContainerEnabled = true
+		#偷窃主人独立开关(默认 true)。
+		mischiefStealEnabled = true
+		#恶作剧工作模式白名单(默认 true)：偷袭/翻箱/偷窃只在女仆当前工作模式
+		#的 uid 出现在 mischiefTaskWhitelist 列表中时才能触发。
+		#改为 false 即不限制工作模式。
+		mischiefTaskWhitelistEnabled = true
+		#允许恶作剧的工作模式 uid 列表，默认与撒娇白名单一致。
+		#判定只按 uid 字符串比对，未安装附属 mod 时对应条目自然不命中，不会报错。
+		mischiefTaskWhitelist = ["touhou_little_maid:idle", "touhou_little_maid:farm", "touhou_little_maid:sugar_cane", "touhou_little_maid:melon", "touhou_little_maid:cocoa", "touhou_little_maid:honey", "touhou_little_maid:grass", "touhou_little_maid:snow", "touhou_little_maid:feed", "touhou_little_maid:shears", "touhou_little_maid:milk", "touhou_little_maid:torch", "touhou_little_maid:feed_animal", "touhou_little_maid:fishing", "touhou_little_maid:extinguishing", "maid_mana_source:mana_source", "maid_useful_task:maid_tree"]
+		#偷袭主人：每次检查的触发几率(默认 0.2，0~1)。
+		#触发条件：主人视野外、8 格内、无冷却。
+		# Default: 0.2
+		# Range: 0.0 ~ 1.0
+		mischiefAttackChance = 0.2
+		#偷袭主人：触发所需的主人距离(格，默认 8，1~32)。
+		# Default: 8
+		# Range: 1 ~ 32
+		mischiefAttackRange = 8
+		#恶作剧三事件（偷袭/翻箱/偷窃）的共同冷却(秒，默认 120，10~3600)。
+		# Default: 120
+		# Range: 10 ~ 3600
+		mischiefAttackCooldownSeconds = 120
+		#偷袭得手后退开、面对主人播放 game_win 的持续时长(秒，默认 10，1~30)。
+		#这段时间内女仆原地不动且抑制其他事件，播完恢复。
+		# Default: 10
+		# Range: 1 ~ 30
+		mischiefShowOffSeconds = 10
+		#翻容器：每次检查的触发几率(默认 0.2，0~1)。
+		# Default: 0.2
+		# Range: 0.0 ~ 1.0
+		mischiefContainerChance = 0.2
+		#翻容器：搜索非空容器的范围(格，默认 8，1~32)。
+		# Default: 8
+		# Range: 1 ~ 32
+		mischiefContainerRange = 8
+		#翻容器：主人必须在女仆附近多少格内事件才会触发(格，默认 16，1~64)。
+		# Default: 16
+		# Range: 1 ~ 64
+		mischiefContainerOwnerRange = 16
+		#偷窃：每次检查的触发几率(默认 0.2，0~1)。
+		# Default: 0.2
+		# Range: 0.0 ~ 1.0
+		mischiefStealChance = 0.2
+		#偷窃：主人必须在女仆附近多少格内事件才会触发(格，默认 8，1~32)。
+		# Default: 8
+		# Range: 1 ~ 32
+		mischiefStealRange = 8
+		#恶作剧中被主人打出道歉打转后，恶作剧的共同冷却(秒，默认 300，60~3600)。
+		# Default: 300
+		# Range: 60 ~ 3600
+		mischiefPanicCooldownSeconds = 300
+		#game_win 期间主人从 4 格外进入 4 格内时：默认 0.9 重复“撤退8格→game_win”，
+		#其余 0.1 立刻开始捉迷藏。达到最大重复次数后两者都不再触发。
+		# Default: 0.9
+		# Range: 0.0 ~ 1.0
+		mischiefRepeatChance = 0.9
+		#最多重复几次“撤退8格→game_win”(默认 10，1~10)。
+		# Default: 10
+		# Range: 1 ~ 10
+		mischiefRepeatMax = 10
+
+	#其他事件与测试
+	[feature.misc]
+		#cutdown(剪断)事件(默认 false)：潜行+剪刀右键女仆进入/退出被剪状态，
+		#循环播放剪断动画、周期性黑色"区"台词。移植自 maid_cute_activity 1.0.1
+		#(1.0.3 移除了该事件)。
+		cutdownEventEnabled = false
+		#测试辅助命令(默认 true)：新增 /set xp <值> 设置准星对准的女仆的经验；
+		#并把 maid_cute_activity 的 /set heart、/set sleep、/set food 改为仅作弊模式可用
+		#(部署的 1.0.1 jar 里这三条没有权限门槛)。全部仅作弊权限(权限等级 2)可用。
+		commandXpAndCheatGateEnabled = true
+		#诉求纸摸头后主人获得 buff 的时长(秒，默认 10)。
+		#心情达到高阈值的女仆给力量 II + 生命恢复 II，普通心情给力量 I + 生命恢复 I。
+		# Default: 10
+		# Range: 1 ~ 600
+		comfortOwnerBuffDurationSeconds = 10
+
+#联动
+[jade]
+	#下蹲对准自己已驯服的女仆时，在 Jade 信息框中显示女仆的心情/睡眠/食欲数值
+	#(来自 maid_cute_activity 的女仆数值系统)(默认 true)。
+	#maid_cute_activity 本体若日后自带 Jade 支持，将本项改为 false 即可让补丁的显示失效。
+	jadeMaidStats = true

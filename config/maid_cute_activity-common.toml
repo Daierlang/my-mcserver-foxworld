@@ -1,0 +1,1606 @@
+#气泡上限：本 mod 里女仆头顶同时显示的台词气泡数量上限（默认：3，最少 0）。0 = 不显示任何本 mod 台词气泡。
+# Default: 3
+# Range: 0 ~ 100
+"气泡上限" = 3
+#是否开启聊天框广播：true = 本 mod 里女仆说的话会以「<女仆名>内容」的普通聊天消息形式在聊天框广播(默认：true)；false = 不广播到聊天框，只在女仆头顶气泡显示。
+"是否开启聊天框广播" = true
+
+[loneliness]
+	#女仆能够探测主人所在范围（以方块为单位）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	detectRange = 10.0
+	#主人回到身边后女仆退出孤独状态的范围（以方块为单位）
+	# Default: 5.0
+	# Range: 1.0 ~ 64.0
+	exitRange = 5.0
+	#进入孤独状态前，女仆多久（秒）探测不到主人
+	# Default: 600
+	# Range: 1 ~ 3600
+	noPlayerTimeoutSeconds = 600
+	#孤独台词之间的间隔（秒）
+	# Default: 30
+	# Range: 1 ~ 3600
+	speakIntervalSeconds = 30
+	#缓慢效果等级（1 = 缓慢 I，2 = 缓慢 II，以此类推）
+	# Default: 2
+	# Range: 1 ~ 10
+	slownessLevel = 2
+	#虚弱效果等级（1 = 虚弱 I，2 = 虚弱 II，以此类推）
+	# Default: 4
+	# Range: 1 ~ 10
+	weaknessLevel = 4
+	#设为 true 时，孤独效果持续到女仆退出孤独状态；设为 false 时，效果在 effectDurationSeconds 秒后消失。
+	effectIsInfinite = true
+	#当 effectIsInfinite 为 false 时，效果持续时长（秒）
+	# Default: 60
+	# Range: 1 ~ 3600
+	effectDurationSeconds = 60
+	#女仆退出孤独状态后播放乞求动画的时长（秒），设为 0 可关闭。
+	# Default: 5
+	# Range: 0 ~ 60
+	beggingDurationSeconds = 5
+	#女仆用「hi」动画向主人打招呼的范围（以方块为单位）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	hiGreetRange = 10.0
+	#设为 true 时，主人进入打招呼范围后女仆会用「hi」动画向主人打招呼
+	hiGreetingEnabled = true
+	#女仆进入孤独状态时播放「gudu」（孤独）动画的时长（秒），设为 0 可关闭。
+	# Default: 10
+	# Range: 0 ~ 60
+	guduAnimationDurationSeconds = 10
+	#设为 true 时，女仆看到玩家手持钻石剑过久会播放「baotou」（抱头）动画
+	baotouEnabled = true
+	#女仆探测玩家手持钻石剑的范围（以方块为单位）
+	# Default: 5.0
+	# Range: 1.0 ~ 64.0
+	baotouRange = 5.0
+	#女仆触发抱头反应前，必须看到玩家手持钻石剑的时长（秒）
+	# Default: 5
+	# Range: 1 ~ 3600
+	baotouWatchTimeSeconds = 5
+	#女仆播放「baotou」动画的时长（秒），设为 0 可关闭该动画。
+	# Default: 10
+	# Range: 0 ~ 60
+	baotouAnimationDurationSeconds = 10
+	#两次抱头反应之间的冷却时间（秒）
+	# Default: 20
+	# Range: 0 ~ 3600
+	baotouCooldownSeconds = 20
+	#设为 true 时，女仆被手持钻石剑的玩家击中会播放「baotou」动画
+	hitBaotouEnabled = true
+	#女仆被击中时播放「baotou」动画的时长（秒），设为 0 可关闭该动画。
+	# Default: 10
+	# Range: 0 ~ 60
+	hitBaotouAnimationDurationSeconds = 10
+	#设为 true 时，女仆在行走状态结束时播放「yaowb」动画
+	yaowbEnabled = false
+	#女仆行走结束后播放「yaowb」动画的时长（秒），设为 0 可关闭。
+	# Default: 10
+	# Range: 0 ~ 60
+	yaowbAnimationDurationSeconds = 10
+	#设为 true 时，摸头事件开启。玩家注视一只已驯服女仆并按设定键即可摸她的头。
+	petHeadEnabled = true
+	#摸头按键的 GLFW 键位码（默认：74 = J 键）
+	# Default: 74
+	# Range: 0 ~ 348
+	petHeadKeyCode = 74
+	#设为 true 时，梳尾巴事件开启。玩家注视一只已驯服女仆并按设定键即可开始梳尾巴。
+	tailBrushEnabled = true
+	#梳尾巴按键的 GLFW 键位码（默认：72 = H 键）
+	# Default: 72
+	# Range: 0 ~ 348
+	tailBrushKeyCode = 72
+	#梳尾巴时使用沙子的速度倍率（默认：0.55）
+	# Default: 0.55
+	# Range: 0.0 ~ 1.0
+	tailBrushSandSpeedMultiplier = 0.55
+	#设为 true 时，抱抱事件开启。玩家注视一只已驯服女仆并按设定键即可拥抱她。
+	hugEnabled = true
+	#抱抱按键的 GLFW 键位码（默认：71 = G 键）
+	# Default: 71
+	# Range: 0 ~ 348
+	hugKeyCode = 71
+
+[stats]
+	#设为 true 时，女仆状态系统（心情/睡眠/食欲）开启
+	maidStatsEnabled = true
+	#打开女仆状态面板的 GLFW 键位码（默认：78 = N 键）
+	# Default: 78
+	# Range: 0 ~ 348
+	maidStatsKeyCode = 78
+	#心情高阈值（默认：70）
+	# Default: 70
+	# Range: 0 ~ 100
+	heartHighThreshold = 70
+	#心情低阈值（默认：30）
+	# Default: 30
+	# Range: 0 ~ 100
+	heartLowThreshold = 30
+	#主人在范围内时的心情变化量（默认：1）
+	# Default: 1
+	# Range: -100 ~ 100
+	heartOwnerNearbyDelta = 1
+	#主人靠近心情加成之间的冷却（秒，默认：120）
+	# Default: 120
+	# Range: 0 ~ 3600
+	heartOwnerNearbyCooldownSeconds = 120
+	#主人靠近探测范围（格，默认：12）
+	# Default: 12.0
+	# Range: 1.0 ~ 64.0
+	heartOwnerNearbyRange = 12.0
+	#女仆处于跟随模式时的心情变化量（默认：1）
+	# Default: 1
+	# Range: -100 ~ 100
+	heartFollowModeDelta = 1
+	#跟随模式心情加成之间的冷却（秒，默认：120）
+	# Default: 120
+	# Range: 0 ~ 3600
+	heartFollowModeCooldownSeconds = 120
+	#女仆进入孤独状态时的心情变化量（默认：-2）
+	# Default: -2
+	# Range: -100 ~ 100
+	heartLonelinessEnterDelta = -2
+	#孤独状态进入时心情变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartLonelinessEnterCooldownSeconds = 60
+	#孤独女仆附近没有其他女仆时的心情变化量（默认：-2）
+	# Default: -2
+	# Range: -100 ~ 100
+	heartLonelinessNoOtherMaidDelta = -2
+	#孤独时无其他女仆的心情变化冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartLonelinessNoOtherMaidCooldownSeconds = 60
+	#孤独时检查其他女仆的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	heartLonelinessNoOtherMaidRange = 10.0
+	#女仆退出孤独状态（重逢加成）时的心情变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	heartLonelinessExitDelta = 5
+	#孤独退出时心情变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartLonelinessExitCooldownSeconds = 60
+	#检测附近其他已驯服女仆的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	heartOtherTamedMaidRange = 10.0
+	#附近有其他已驯服女仆时的心情变化量（默认：2）
+	# Default: 2
+	# Range: -100 ~ 100
+	heartOtherTamedMaidDelta = 2
+	#附近有其他已驯服女仆时的心情变化与说话的冷却（秒，默认：120 = 2 分钟）
+	# Default: 120
+	# Range: 0 ~ 3600
+	heartOtherTamedMaidCooldownSeconds = 120
+	#摸头事件的心情变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	heartPetHeadDelta = 5
+	#摸头心情变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartPetHeadCooldownSeconds = 60
+	#梳尾巴事件的心情变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	heartTailBrushDelta = 5
+	#梳尾巴心情变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartTailBrushCooldownSeconds = 60
+	#抱抱事件的心情变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	heartHugDelta = 5
+	#抱抱心情变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartHugCooldownSeconds = 60
+	#女仆使用娱乐方块时的心情变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	heartEntertainmentBlockDelta = 5
+	#娱乐方块心情变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	heartEntertainmentBlockCooldownSeconds = 60
+	#女仆工作时（非空闲模式）每分钟的心情变化量（默认：-1）
+	# Default: -1
+	# Range: -100 ~ 100
+	heartWorkModeDelta = -1
+	#工作模式心情变化的冷却（秒，默认：210 = 3 分 30 秒）
+	# Default: 210
+	# Range: 0 ~ 3600
+	heartWorkModeCooldownSeconds = 210
+	#女仆被玩家攻击时的心情变化量（默认：-1）
+	# Default: -1
+	# Range: -100 ~ 100
+	heartPlayerAttackDelta = -1
+	#睡眠值低于低阈值时每分钟的心情变化量（默认：-1）
+	# Default: -1
+	# Range: -100 ~ 100
+	heartSleepLowDelta = -1
+	#睡眠低心情变化的冷却（秒，默认：60，最小 1）
+	# Default: 60
+	# Range: 1 ~ 3600
+	heartSleepLowCooldownSeconds = 60
+	#食欲值低于低阈值时每个周期的心情变化量（默认：-1）
+	# Default: -1
+	# Range: -100 ~ 100
+	heartFoodLowDelta = -1
+	#食欲低心情变化的冷却（秒，默认：60，最小 1）
+	# Default: 60
+	# Range: 1 ~ 3600
+	heartFoodLowCooldownSeconds = 60
+	#食欲值高于高阈值时每个周期的心情变化量（默认：1）
+	# Default: 1
+	# Range: -100 ~ 100
+	heartFoodHighDelta = 1
+	#食欲高心情变化的冷却（秒，默认：60，最小 1）
+	# Default: 60
+	# Range: 1 ~ 3600
+	heartFoodHighCooldownSeconds = 60
+	#睡眠值高于高阈值时每个周期的心情变化量（默认：1）
+	# Default: 1
+	# Range: -100 ~ 100
+	heartSleepHighDelta = 1
+	#睡眠高心情变化的冷却（秒，默认：60，最小 1）
+	# Default: 60
+	# Range: 1 ~ 3600
+	heartSleepHighCooldownSeconds = 60
+	#女仆血量低于最大血量的一定百分比（heartLowHealthPercent）时的心情变化量（默认：-2）
+	# Default: -2
+	# Range: -100 ~ 100
+	heartLowHealthDelta = -2
+	#低血量心情变化的冷却（秒，默认：90 = 1 分 30 秒）
+	# Default: 90
+	# Range: 1 ~ 3600
+	heartLowHealthCooldownSeconds = 90
+	#触发低血量心情惩罚的血量百分比（默认：30 = 最大血量的 30%）
+	# Default: 30.0
+	# Range: 1.0 ~ 100.0
+	heartLowHealthPercent = 30.0
+	#女仆吃带负面效果的食物时的心情变化量（默认：-2）
+	# Default: -2
+	# Range: -100 ~ 100
+	heartDebuffFoodDelta = -2
+	#女仆吃引诱食物时的心情变化量（默认：2）
+	# Default: 2
+	# Range: -100 ~ 100
+	heartTemptationFoodDelta = 2
+	#女仆吃不带负面效果的普通食物时的心情变化量（默认：1）
+	# Default: 1
+	# Range: -100 ~ 100
+	heartNormalFoodDelta = 1
+	#睡眠高阈值（默认：70）
+	# Default: 70
+	# Range: 0 ~ 100
+	sleepHighThreshold = 70
+	#睡眠低阈值（默认：30）
+	# Default: 30
+	# Range: 0 ~ 100
+	sleepLowThreshold = 30
+	#女仆睡觉时的睡眠值变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	sleepSleepingDelta = 5
+	#睡觉睡眠值变化的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	sleepSleepingCooldownSeconds = 60
+	#女仆工作时每 2 分钟的睡眠值变化量（默认：-1）
+	# Default: -1
+	# Range: -100 ~ 100
+	sleepWorkModeDelta = -1
+	#工作模式睡眠值变化的冷却（秒，默认：120）
+	# Default: 120
+	# Range: 0 ~ 3600
+	sleepWorkModeCooldownSeconds = 120
+	#女仆空闲（空闲模式 TaskIdle）时每个间隔的睡眠值变化量（默认：-1，即每分钟 1 点睡眠）
+	# Default: -1
+	# Range: -100 ~ 100
+	sleepIdleModeDelta = -1
+	#空闲模式睡眠值变化的冷却（秒，默认：60 = 每分钟）
+	# Default: 60
+	# Range: 1 ~ 3600
+	sleepIdleModeCooldownSeconds = 60
+	#食欲高阈值（默认：70）
+	# Default: 70
+	# Range: 0 ~ 100
+	foodHighThreshold = 70
+	#食欲低阈值（默认：30）
+	# Default: 30
+	# Range: 0 ~ 100
+	foodLowThreshold = 30
+	#女仆吃引诱食物时的食欲值变化量（默认：5）
+	# Default: 5
+	# Range: -100 ~ 100
+	foodTemptationFoodDelta = 5
+	#女仆吃普通食物时的食欲值变化量（默认：2）
+	# Default: 2
+	# Range: -100 ~ 100
+	foodNormalFoodDelta = 2
+	#女仆吃带负面效果食物时的食欲值变化量（默认：-3）
+	# Default: -3
+	# Range: -100 ~ 100
+	foodDebuffFoodDelta = -3
+	#食欲值每分钟（被动衰减）的变化量（默认：-1）
+	# Default: -1
+	# Range: -100 ~ 100
+	foodDecayDelta = -1
+	#食欲值被动衰减的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	foodDecayCooldownSeconds = 60
+
+[maidRequests]
+	#高心情已驯服女仆自动请求摸头的概率（0.0-1.0），0 = 关闭（默认：0.2）
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	maidRequestPetHeadProbability = 0.2
+	#两次自动请求摸头之间的冷却（秒，默认：120 = 2 分钟）
+	# Default: 120
+	# Range: 0 ~ 3600
+	maidRequestPetHeadCooldownSeconds = 120
+	#女仆探测主人以自动请求摸头的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	maidRequestPetHeadRange = 10.0
+	#高心情已驯服女仆自动请求抱抱的概率（0.0-1.0），0 = 关闭（默认：0.2）
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	maidRequestHugProbability = 0.2
+	#两次自动请求抱抱之间的冷却（秒，默认：180 = 3 分钟）
+	# Default: 180
+	# Range: 0 ~ 3600
+	maidRequestHugCooldownSeconds = 180
+	#女仆探测主人以自动请求抱抱的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	maidRequestHugRange = 10.0
+	#高心情已驯服女仆自动请求梳尾巴的概率（0.0-1.0），0 = 关闭（默认：0.2）
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	maidRequestTailBrushProbability = 0.2
+	#两次自动请求梳尾巴之间的冷却（秒，默认：150 = 2 分 30 秒）
+	# Default: 150
+	# Range: 0 ~ 3600
+	maidRequestTailBrushCooldownSeconds = 150
+	#女仆探测主人以自动请求梳尾巴的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	maidRequestTailBrushRange = 10.0
+	#求摸头/求抱抱/求梳尾巴三件事之间的触发间隔（秒，默认：30）。触发其中任意一件后，在此时长内不会再触发这三件事中的任何一件
+	# Default: 30
+	# Range: 0 ~ 3600
+	maidRequestTriggerIntervalSeconds = 30
+	#只在空闲模式撒娇：true = 求摸头/求抱抱/求梳尾巴三件事只能在女仆的空闲模式下触发；false = 恢复原来的逻辑（默认：true）
+	"只在空闲模式撒娇" = true
+	#心情高于低阈值且已驯服女仆卖萌的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	maidShowOffProbability = 0.3
+	#两次卖萌事件之间的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	maidShowOffCooldownSeconds = 60
+	#女仆探测主人以触发卖萌事件的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	maidShowOffRange = 10.0
+	#卖萌 yaowb 动画的时长（秒），0 = 立即（默认：6）
+	# Default: 6
+	# Range: 0 ~ 60
+	maidShowOffDurationSeconds = 6
+
+[sleepEvents]
+	#设为 true 时，睡眠值低于困困事件阈值时触发困困（kun）事件（默认：true）
+	kunEventEnabled = true
+	#两次困困事件触发之间的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	kunEventCooldownSeconds = 60
+	#触发困困（kun）事件的睡眠值阈值（默认：40）
+	# Default: 40
+	# Range: 0 ~ 100
+	kunEventThreshold = 40
+	#附近有玩家时，低睡眠女仆请求睡觉的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	sleepRequestProbability = 0.3
+	#女仆探测玩家以触发睡觉请求的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	sleepRequestRange = 10.0
+	#睡觉请求期间播放 game_lost 动画的时长（秒，默认：10）
+	# Default: 10
+	# Range: 1 ~ 60
+	sleepRequestGameLostDurationSeconds = 10
+	#两次睡觉请求事件之间的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	sleepRequestCooldownSeconds = 60
+
+[foodEvents]
+	#附近有玩家时，低食欲女仆触发饥饿事件的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	hungerEventProbability = 0.3
+	#女仆探测玩家以触发饥饿事件的范围（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 64.0
+	hungerEventRange = 10.0
+	#饥饿事件期间播放 game_lost 动画的时长（秒，默认：10）
+	# Default: 10
+	# Range: 1 ~ 60
+	hungerEventGameLostDurationSeconds = 10
+	#两次饥饿事件触发之间的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	hungerEventCooldownSeconds = 60
+	#低食欲且坐着的女仆触发啃尾巴事件的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	tailBiteEventProbability = 0.3
+	#啃尾巴事件期间播放 eattail 动画的时长（秒，默认：10）
+	# Default: 10
+	# Range: 1 ~ 60
+	tailBiteEventEatTailDurationSeconds = 10
+
+[statTalkEvents]
+	#设为 true 时，女仆在睡眠值低于低阈值时会说困倦台词（默认：true）
+	sleepLowTalkEnabled = true
+	#两次低睡眠台词事件之间的冷却（秒，默认：30）
+	# Default: 30
+	# Range: 0 ~ 3600
+	sleepLowTalkCooldownSeconds = 30
+	#设为 true 时，女仆在睡眠值高于高阈值时会说精力充沛的台词（默认：true）
+	sleepHighTalkEnabled = true
+	#两次高睡眠台词事件之间的冷却（秒，默认：30）
+	# Default: 30
+	# Range: 0 ~ 3600
+	sleepHighTalkCooldownSeconds = 30
+	#设为 true 时，女仆在食欲值低于低阈值时会说饥饿台词（默认：true）
+	foodLowTalkEnabled = true
+	#两次低食欲台词事件之间的冷却（秒，默认：30）
+	# Default: 30
+	# Range: 0 ~ 3600
+	foodLowTalkCooldownSeconds = 30
+	#设为 true 时，女仆在食欲值高于高阈值时会说满足的台词（默认：true）
+	foodHighTalkEnabled = true
+	#两次高食欲台词事件之间的冷却（秒，默认：30）
+	# Default: 30
+	# Range: 0 ~ 3600
+	foodHighTalkCooldownSeconds = 30
+	#设为 true 时，女仆在心情值低于低阈值时会说伤心的台词（默认：true）
+	heartLowTalkEnabled = true
+	#两次低心情台词事件之间的冷却（秒，默认：30）
+	# Default: 30
+	# Range: 0 ~ 3600
+	heartLowTalkCooldownSeconds = 30
+
+[statBuffEvents]
+	#设为 true 时，心情值高于高 buff 阈值时施加增益效果（生命恢复 V、抗火、水下呼吸）（默认：true）
+	heartHighBuffEnabled = true
+	#触发增益效果的心情值阈值（默认：90）
+	# Default: 90
+	# Range: 0 ~ 100
+	heartHighBuffThreshold = 90
+	#设为 true 时，心情值低于低 buff 阈值时施加负面效果（虚弱 IV）（默认：true）
+	heartLowBuffEnabled = true
+	#触发负面效果的心情值阈值（默认：10）
+	# Default: 10
+	# Range: 0 ~ 100
+	heartLowBuffThreshold = 10
+	#设为 true 时，睡眠值高于高 buff 阈值时施加增益效果（伤害吸收 IV）（默认：true）
+	sleepHighBuffEnabled = true
+	#触发增益效果的睡眠值阈值（默认：90）
+	# Default: 90
+	# Range: 0 ~ 100
+	sleepHighBuffThreshold = 90
+	#设为 true 时，睡眠值低于低 buff 阈值时施加负面效果（缓慢 IV、虚弱 IV、挖掘疲劳）（默认：true）
+	sleepLowBuffEnabled = true
+	#触发负面效果的睡眠值阈值（默认：10）
+	# Default: 10
+	# Range: 0 ~ 100
+	sleepLowBuffThreshold = 10
+	#设为 true 时，食欲值高于高 buff 阈值时施加增益效果（力量 IV、急迫 II）（默认：true）
+	foodHighBuffEnabled = true
+	#触发增益效果的食欲值阈值（默认：90）
+	# Default: 90
+	# Range: 0 ~ 100
+	foodHighBuffThreshold = 90
+	#设为 true 时，食欲值低于低 buff 阈值时施加负面效果（饥饿、缓慢 IV、虚弱 IV）（默认：true）
+	foodLowBuffEnabled = true
+	#触发负面效果的食欲值阈值（默认：10）
+	# Default: 10
+	# Range: 0 ~ 100
+	foodLowBuffThreshold = 10
+	#设为 true 时，当三项数值都高于全高阈值时施加超级增益（抗性提升 IV + 台词）（默认：true）
+	allHighBuffEnabled = true
+	#触发超级增益时，心情、睡眠、食欲三项都必须达到的阈值（默认：95）
+	# Default: 95
+	# Range: 0 ~ 100
+	allHighBuffThreshold = 95
+
+[extremeEvents]
+	#设为 true 时，女仆食欲值归零会进入饥饿状态并周期性受到伤害（默认：true）
+	starvingEventEnabled = true
+	#两次饥饿伤害之间的间隔（秒，默认：3）
+	# Default: 3
+	# Range: 1 ~ 3600
+	starvingDamageIntervalSeconds = 3
+	#每次饥饿伤害的伤害量（默认：2）
+	# Default: 2
+	# Range: 1 ~ 1000
+	starvingDamageAmount = 2
+	#两次饥饿台词之间的冷却（秒，默认：20）
+	# Default: 20
+	# Range: 0 ~ 3600
+	starvingSpeechCooldownSeconds = 20
+	#设为 true 时，女仆睡眠值归零会进入猝死状态并周期性受到伤害（默认：true）
+	suddenDeathEventEnabled = true
+	#两次猝死伤害之间的间隔（秒，默认：3）
+	# Default: 3
+	# Range: 1 ~ 3600
+	suddenDeathDamageIntervalSeconds = 3
+	#每次猝死伤害的伤害量（默认：2）
+	# Default: 2
+	# Range: 1 ~ 1000
+	suddenDeathDamageAmount = 2
+	#两次猝死台词之间的冷却（秒，默认：20）
+	# Default: 20
+	# Range: 0 ~ 3600
+	suddenDeathSpeechCooldownSeconds = 20
+	#低心情女仆进入伤心事件的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	sadEventProbability = 0.3
+	#伤心事件期间播放 game_lost 动画的时长（秒，默认：6）
+	# Default: 6
+	# Range: 1 ~ 60
+	sadEventGameLostDurationSeconds = 6
+	#两次伤心事件之间的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	sadEventCooldownSeconds = 60
+	#设为 true 时，心情值低于恐惧阈值且附近有玩家时女仆进入恐惧事件（默认：true）
+	fearEventEnabled = true
+	#能触发恐惧事件的心情值阈值（默认：5）
+	# Default: 5
+	# Range: 0 ~ 100
+	fearEventHeartThreshold = 5
+	#触发恐惧事件所需的玩家距离范围（格，默认：5.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 64.0
+	fearEventPlayerRange = 5.0
+	#恐惧事件期间播放 baotou 动画的时长（秒，默认：6）
+	# Default: 6
+	# Range: 1 ~ 60
+	fearEventBaotouDurationSeconds = 6
+	#低于该血量百分比时恐惧事件将不触发（默认：5，即血量 ≤ 5% 时不触发恐惧事件）
+	# Default: 5
+	# Range: 0 ~ 100
+	fearEventHealthThreshold = 5
+
+[begForMercy]
+	#设为 true 时，女仆在血量低于阈值时会周期性求饶（默认：true）
+	begForMercyEnabled = true
+	#女仆开始求饶的血量百分比阈值（默认：5）
+	# Default: 5
+	# Range: 0 ~ 100
+	begForMercyHealthThreshold = 5
+	#两次求饶台词之间的间隔（秒，默认：10）
+	# Default: 10
+	# Range: 1 ~ 3600
+	begForMercyIntervalSeconds = 10
+
+[escapeEvents]
+	#设为 true 时，心情值为零且附近有玩家时女仆可进入逃离事件（默认：true）
+	escapeEventEnabled = true
+	#可触发逃离事件的心情值上限（低于等于该值，默认：0）
+	# Default: 0
+	# Range: 0 ~ 100
+	escapeEventHeartThreshold = 0
+	#触发逃离事件所需的玩家距离范围（格，默认：4.0）
+	# Default: 4.0
+	# Range: 1.0 ~ 64.0
+	escapeEventPlayerRange = 4.0
+	#逃离期间女仆远离最近玩家的距离（格，默认：5.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 64.0
+	escapeEventFleeDistance = 5.0
+	#逃离事件期间播放 baotou 动画的时长（秒，默认：6）
+	# Default: 6
+	# Range: 1 ~ 60
+	escapeEventBaotouDurationSeconds = 6
+	#低于该血量百分比时逃离事件将不触发（默认：5，即血量 ≤ 5% 时不触发逃离事件）
+	# Default: 5
+	# Range: 0 ~ 100
+	escapeEventHealthThreshold = 5
+
+[thunderComfort]
+	#能触发打雷求安慰事件的心情值下限（默认：30）
+	# Default: 30
+	# Range: 0 ~ 100
+	thunderComfortHeartThreshold = 30
+	#雷暴天气下女仆触发打雷求安慰事件的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	thunderComfortProbability = 0.3
+	#打雷求安慰事件期间女仆搜索玩家的范围（格，默认：12.0）
+	# Default: 12.0
+	# Range: 1.0 ~ 64.0
+	thunderComfortPlayerRange = 12.0
+	#两次打雷求安慰事件触发之间的冷却（tick），24000 tick = 1 个 Minecraft 天，最小 20 tick（默认：24000）
+	# Default: 24000
+	# Range: 20 ~ 72000
+	thunderComfortCooldownTicks = 24000
+
+[togetherSleep]
+	#设为 true 时，打雷求安慰事件结束后，女仆会在睡觉时间寻找一张床睡在主人身边（默认：true）
+	togetherSleepEnabled = true
+
+[darknessHeart]
+	#两次黑暗心情扣减之间的冷却（秒，默认：120）
+	# Default: 120
+	# Range: 1 ~ 3600
+	darknessHeartCooldownSeconds = 120
+
+[overeatingDeath]
+	#设为 true 时，女仆食欲值达到阈值后进食可触发撑死事件（默认：true）
+	overeatingDeathEnabled = true
+	#触发撑死事件的食欲值下限（进食后，默认：99）
+	# Default: 99
+	# Range: 1 ~ 100
+	overeatingDeathFoodThreshold = 99
+	#撑死事件中每次伤害之间的间隔（秒，默认：2）
+	# Default: 2
+	# Range: 1 ~ 3600
+	overeatingDeathDamageIntervalSeconds = 2
+	#撑死事件每次造成的伤害量，2 = 1 颗心（默认：2）
+	# Default: 2
+	# Range: 1 ~ 1000
+	overeatingDeathDamageAmount = 2
+
+[chokeEvent]
+	#设为 true 时，掐死（噎住）事件开启。玩家注视一只女仆（野生或已驯服）并按设定键即可开始/停止掐死事件。
+	chokeEventEnabled = true
+	#掐死按键的 GLFW 键位码（默认：33 = F 键）
+	# Default: 33
+	# Range: 0 ~ 348
+	chokeEventKeyCode = 33
+	#掐死事件中每次伤害之间的间隔（秒，默认：1）
+	# Default: 1
+	# Range: 1 ~ 3600
+	chokeEventDamageIntervalSeconds = 1
+	#掐死事件每次造成的伤害量，2 = 1 颗心（默认：2）
+	# Default: 2
+	# Range: 1 ~ 1000
+	chokeEventDamageAmount = 2
+	#两次掐死事件台词之间的冷却（秒，默认：10）
+	# Default: 10
+	# Range: 1 ~ 3600
+	chokeEventSpeechCooldownSeconds = 10
+
+[maidDeathDrops]
+	#设为 true 时，女仆死亡时会掉落配置的物品（默认：false）
+	maidDeathDropsEnabled = false
+	#女仆死亡时掉落的物品列表，格式："modid:item_id"
+	maidDeathDropsItems = ["minecraft:diamond", "minecraft:emerald", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:coal", "minecraft:lapis_lazuli", "minecraft:redstone"]
+
+[cleanwbEvent]
+	#女仆进入清理尾巴事件的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	cleanwbProbability = 0.3
+	#两次清理尾巴事件之间的冷却（秒，默认：60）
+	# Default: 60
+	# Range: 0 ~ 3600
+	cleanwbCooldownSeconds = 60
+
+[wildMaid]
+	#设为 true 时，野生（未驯服）女仆遇到其他野生女仆会互相攻击（默认：false）
+	wildMaidFunEnabled = false
+	#设为 true 时，野生（未驯服）女仆会反击伤害它们的任何实体，包括玩家（默认：true）
+	wildMaidRetaliationEnabled = true
+	#设为 true 时，敌对怪物遇到野生女仆会优先攻击它们（默认：true）
+	wildMaidMonsterTargetingEnabled = true
+	#野生女仆追击战斗/复仇目标的最大距离（格），超过该距离目标则放弃（默认：32.0，最小 4.0，最大 256.0）
+	# Default: 32.0
+	# Range: 4.0 ~ 256.0
+	wildMaidMaxChaseRange = 32.0
+
+[witnessKill]
+	#已驯服女仆目击玩家杀死或掐死其他女仆、从而触发心情下降的范围（格，默认：10.0，设为 0 可关闭）
+	# Default: 10.0
+	# Range: 0.0 ~ 64.0
+	witnessKillRange = 10.0
+
+[fightCommand]
+	#设为 true 时，/fight on 与 /fight off 命令开启。开启后玩家周围 64 格内的所有女仆会互相战斗（默认：true）
+	fightCommandEnabled = true
+
+[askFoodEvent]
+	#食欲值介于 min/max 之间的已驯服女仆在探测到主人附近时进入问食事件（向主人要吃的）的概率（0.0-1.0），设为 0 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	askFoodProbability = 0.3
+	#女仆探测主人以触发问食事件的范围（格，默认：8.0，最小 1.0，最大 64.0）
+	# Default: 8.0
+	# Range: 1.0 ~ 64.0
+	askFoodRange = 8.0
+	#问食事件期间女仆播放乞求动画的时长（秒，默认：8，最小 1，最大 60）
+	# Default: 8
+	# Range: 1 ~ 60
+	askFoodBegDurationSeconds = 8
+	#同一女仆两次问食事件之间的冷却（秒，默认：60，最小 1，最大 3600）
+	# Default: 60
+	# Range: 1 ~ 3600
+	askFoodCooldownSeconds = 60
+	#触发问食事件的最低食欲值（0-100，默认：30，最小 0，最大 100）
+	# Default: 30
+	# Range: 0 ~ 100
+	askFoodMinFoodLevel = 30
+	#触发问食事件的最高食欲值（0-100，默认：50，最小 0，最大 100）
+	# Default: 50
+	# Range: 0 ~ 100
+	askFoodMaxFoodLevel = 50
+	#已驯服女仆触发问食事件的最低心情值（0-100），女仆心情必须高于该值（默认：55，最小 0，最大 100）
+	# Default: 55
+	# Range: 0 ~ 100
+	askFoodHeartThreshold = 55
+
+[snackCabinetEvent]
+	#已驯服女仆触发翻零食柜事件的最低心情值（0-100），女仆心情须高于该值且食欲值低于 snackCabinetFoodMax（默认：70.0）
+	# Default: 70.0
+	# Range: 0.0 ~ 100.0
+	snackCabinetMoodMin = 70.0
+	#已驯服女仆触发翻零食柜事件的最高食欲值（0-100），女仆食欲须低于该值且心情高于 snackCabinetMoodMin（默认：70）
+	# Default: 70
+	# Range: 0 ~ 100
+	snackCabinetFoodMax = 70
+	#女仆搜索零食柜的范围（格，默认：5.0，最小 1.0，最大 32.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 32.0
+	snackCabinetRange = 5.0
+	#条件满足时已驯服女仆进入翻零食柜事件的概率（0.0-1.0），设为 0 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	snackCabinetProbability = 0.3
+	#同一女仆两次翻零食柜事件之间的冷却（秒，默认：120，最小 1，最大 3600）
+	# Default: 120
+	# Range: 1 ~ 3600
+	snackCabinetCooldownSeconds = 120
+
+[goToBedEvent]
+	#已驯服女仆触发上床休息事件的最低心情值（0-100），女仆心情须高于该值（默认：70.0）
+	# Default: 70.0
+	# Range: 0.0 ~ 100.0
+	goToBedMoodMin = 70.0
+	#触发上床休息事件的最低睡眠值（0-100），女仆睡眠须 ≥ 该值（默认：30）
+	# Default: 30
+	# Range: 0 ~ 100
+	goToBedSleepMin = 30
+	#触发上床休息事件的最高睡眠值（0-100），女仆睡眠须 ≤ 该值（默认：50）
+	# Default: 50
+	# Range: 0 ~ 100
+	goToBedSleepMax = 50
+	#女仆搜索女仆床的范围（格，默认：5.0，最小 1.0，最大 32.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 32.0
+	goToBedSearchRange = 5.0
+	#条件满足时已驯服女仆进入上床休息事件的概率（0.0-1.0），设为 0 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	goToBedProbability = 0.3
+	#同一女仆两次上床休息事件之间的冷却（秒，默认：60，最小 1，最大 3600）
+	# Default: 60
+	# Range: 1 ~ 3600
+	goToBedCooldownSeconds = 60
+	#女仆在放弃前搜索一张床的最长时间（秒，默认：60，最小 1，最大 300）
+	# Default: 60
+	# Range: 1 ~ 300
+	goToBedSearchTimeoutSeconds = 60
+	#上床休息期间女仆被攻击时远离玩家的距离（格，默认：4.0，最小 1.0，最大 32.0）
+	# Default: 4.0
+	# Range: 1.0 ~ 32.0
+	goToBedFleeDistance = 4.0
+	#上床休息期间被攻击逃离后女仆原地打转的时长（秒，默认：4，最小 1，最大 30）
+	# Default: 4
+	# Range: 1 ~ 30
+	goToBedFleeDurationSeconds = 4
+
+[selfEatEvent]
+	#「女仆饿了会自己吃饭」功能总开关：true = 开启，false = 关闭（默认：true）
+	selfEatEnabled = true
+	#食欲阈值（0-100）。已驯服女仆食欲低于该值且背包/主手/副手有食物时，会强制吃工作餐直到食欲高于该值（默认：30，最小 0，最大 100）
+	# Default: 30
+	# Range: 0 ~ 100
+	selfEatTriggerFoodLevel = 30
+	#两次连续自己吃饭之间的间隔（秒，默认：2，最小 1，最大 60）
+	# Default: 2
+	# Range: 1 ~ 60
+	selfEatIntervalSeconds = 2
+
+[selfRelianceEvent]
+	#「自力更生事件」总开关：已驯服女仆饿了、身上没食物且发现附近有食物容器时，她会悄悄走过去、打开容器、把最有营养的食物放进自己背包再回来。true = 开启，false = 关闭（默认：true）
+	selfRelianceEnabled = true
+	#食欲阈值（0-100）。只有当已驯服女仆食欲低于该值且背包/主手/副手没有食物时才触发自力更生事件（默认：30，最小 0，最大 100）
+	# Default: 30
+	# Range: 0 ~ 100
+	selfRelianceFoodThreshold = 30
+	#女仆探测食物容器（含零食柜）以触发自力更生事件的范围（格，默认：8.0，最小 1.0，最大 64.0）
+	# Default: 8.0
+	# Range: 1.0 ~ 64.0
+	selfRelianceSearchRange = 8.0
+	#悄悄走向食物容器时的速度倍率（女仆以原移动速度 × 该值行走，默认：0.5，最小 0.1，最大 1.0）
+	# Default: 0.5
+	# Range: 0.1 ~ 1.0
+	selfRelianceSpeedMultiplier = 0.5
+	#自力更生事件再次触发的冷却（秒，默认：30，最小 1，最大 3600）
+	# Default: 30
+	# Range: 1 ~ 3600
+	selfRelianceCooldownSeconds = 30
+	#自力更生事件中的女仆被玩家攻击时会惊慌：说一句道歉、播放 game_lost 动画、逃离攻击玩家该格数并原地打转（默认：5.0，最小 1.0，最大 64.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 64.0
+	selfReliancePanicFleeDistance = 5.0
+	#自力更生事件中被玩家攻击后的惊慌总时长（逃离 + 打转，正常行走速度，秒，默认：4，最小 1，最大 60）
+	# Default: 4
+	# Range: 1 ~ 60
+	selfReliancePanicDurationSeconds = 4
+	#自力更生事件中被玩家攻击后惊慌时播放 game_lost 动画的时长（秒，默认：4，最小 1，最大 60）
+	# Default: 4
+	# Range: 1 ~ 60
+	selfReliancePanicAnimDurationSeconds = 4
+
+[scareEvent]
+	#「害怕（scare）」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，女仆（已驯服或野生）每次被玩家攻击都会播放 scare.animation.json 里的 scare 动画。scare 是并行动画，会在她其它动画（走/坐/待机等）之上叠加播放，不会打断它们。
+	scareEnabled = true
+	#女仆被玩家攻击后播放 scare 动画的时长（秒，默认：10，最小：1，最大：3600）。
+	# Default: 10
+	# Range: 1 ~ 3600
+	scareDurationSeconds = 10
+	#当女仆血量百分比低于该阈值时不触发 scare 动画（默认：15，即血量 < 15% 时压制 scare 功能）。0 取消该血量限制。范围：0-100。
+	# Default: 15
+	# Range: 0 ~ 100
+	scareMinHealthPercent = 15
+
+[moreDanceEvent]
+	#「更多跳舞」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，用配置的物品（moreDanceItem，默认 minecraft:iron_ingot）右键一只女仆（已驯服或野生）会让她持续播放一个随机舞蹈动画（moredance.animation.json 里的 dance1~dance8），会覆盖她的其它动画；用同一物品再次右键即可停止舞蹈。
+	moreDanceEnabled = true
+	#用于通过右键女仆来开关「更多跳舞」功能的物品 id（注册名，默认：minecraft:iron_ingot）。任意物品 id 如 'minecraft:stick' 都可用。
+	moreDanceItem = "minecraft:iron_ingot"
+
+[pullwbEvent]
+	#「扯尾巴（pullwb）」功能总开关：true = 开启，false = 关闭（默认：false）。开启后，潜行（蹲下）同时用空手左击一只女仆（已驯服或野生）会触发 pullwb.animation.json 里的 pullwb 动画、把女仆传送到玩家前方 1 格，并让女仆用粉色气泡随机说一句三选一的扯尾巴台词。受伤动画（attacked）会被压制、击退被禁用，其它互动事件（清理尾巴/问食/上床/跳舞等）会被打断。有 1 秒冷却。
+	pullwbEnabled = false
+
+[tailPullInteractionEvent]
+	#「扯尾巴互动」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，女仆的尾巴被扯 3 次（间隔 0.5 秒）后触发一个反应事件：心情高于阈值且已驯服的女仆交替播放 fumowb 与 zhaoji 动画并随机说一句台词；心情低于阈值的已驯服女仆面向主人播放 haiqi 动画并播放 haiqi 音效和随机台词；野生女仆随机播放一次 haiqi 或 cleanwb 动画，不说话。粉色气泡、聊天文字不变。会打断其它互动事件。
+	tailPullInteractionEnabled = true
+	#扯尾巴互动事件的心情阈值。已驯服女仆心情 > 阈值：播放 fumowb/zhaoji（高心情）；心情 ≤ 阈值：播放 haiqi（低心情）。（默认：30，范围：0-100）
+	# Default: 30
+	# Range: 0 ~ 100
+	tailPullInteractionHeartThreshold = 30
+	#低于该血量百分比时不触发扯尾巴互动事件（默认：15，即血量 ≤ 15% 时压制互动）。范围：0-100。
+	# Default: 15
+	# Range: 0 ~ 100
+	tailPullInteractionHealthThreshold = 15
+
+[goheiDanceEvent]
+	#主人进入范围时，心情高于阈值且已驯服的女仆触发御币舞事件的概率（0.0-1.0），设为 0 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	goheiDanceProbability = 0.3
+	#可触发御币舞事件的心情值下限（默认：40，范围：0-100）
+	# Default: 40
+	# Range: 0 ~ 100
+	goheiDanceHeartThreshold = 40
+	#触发御币舞事件时主人必须处于的范围（格，默认：6.0，最小 1.0，最大 64.0）
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	goheiDanceOwnerRange = 6.0
+	#御币舞动画播放的时长（秒，默认：8，最小 1，最大 60）
+	# Default: 8
+	# Range: 1 ~ 60
+	goheiDanceDurationSeconds = 8
+	#两次御币舞事件触发之间的冷却（秒），设为 0 无冷却（默认：120）
+	# Default: 120
+	# Range: 0 ~ 3600
+	goheiDanceCooldownSeconds = 120
+
+[jijijiEvent]
+	#「困住（jijiji）」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，被困在 3x3 网格（女仆在中心，周围 8 格被岩浆/火焰/岩浆块/仙人掌/甜浆果丛/凋灵玫瑰/危险液体（含流动岩浆）/4 格以上高差下落/其它致烧伤方块围住）的已驯服女仆会持续播放 jijiji 动画并用粉色气泡和默认色聊天文字周期性求救。
+	jijijiEventEnabled = true
+
+[foodGuardEvent]
+	#「护食」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，女仆（已驯服或野生）在 foodGuardDetectRange 格内发现蛋糕方块（放在零食柜上的蛋糕也算）时，会在范围内每 foodGuardSpeakIntervalSeconds 秒随机说一句三选一「发现蛋糕」台词。当这样的蛋糕被玩家（含主人）或其它女仆咬了一口时，她会以正常行走速度（不疾跑）走向进食者、攻击进食者一次、随机说一句三选一守护台词、完整播放一次 haiqi 动画并播 haiqi 音效。可在坐下时触发（先站起）也可在睡觉时触发（会被强制唤醒）。无冷却：每次蛋糕被咬都会触发；触发会打断本 mod 其它进行中的互动事件和当前播放的动画（会被 haiqi 动画取代）。对已驯服女仆，该功能只在她的心情值低于 foodGuardHeartThreshold 时触发；野生女仆总是触发。
+	foodGuardEnabled = true
+	#已驯服女仆的护食心情阈值：只有当她的心情值严格小于该值时才触发护食功能（默认：50，范围：0-100）
+	# Default: 50
+	# Range: 0 ~ 100
+	foodGuardHeartThreshold = 50
+	#女仆探测蛋糕方块（放在零食柜上的蛋糕也算）的范围（格，默认：6.0，最小 1.0，最大 64.0）
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	foodGuardDetectRange = 6.0
+	#女仆在蛋糕 foodGuardDetectRange 范围内停留时，两次随机「发现蛋糕」台词之间的间隔（秒，默认：30）
+	# Default: 30
+	# Range: 1 ~ 3600
+	foodGuardSpeakIntervalSeconds = 30
+	#女仆走向蛋糕进食者前允许花费的最长时间（行走看门狗；进食者可能跑开或不可达，默认：30）
+	# Default: 30
+	# Range: 5 ~ 300
+	foodGuardChaseTimeoutSeconds = 30
+
+[laowuPoseEvent]
+	#「老吴姿态」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，心情值处于 laowuPoseHeartMin..laowuPoseHeartMax 区间的已驯服女仆每次被玩家攻击（无冷却）都会循环播放 laowupose 动画 laowuPoseDurationSeconds 秒（头和身体面向攻击玩家）、播放一次 haiqi 音效并用粉色气泡和默认聊天色随机说一句二选一台词（「别...别过来...」/「走...走开...不要靠近我...」）。laowupose 动画会覆盖她其它动画（行走/坐/受伤，受伤的红闪保留）。
+	laowuPoseEnabled = true
+	#老吴姿态事件所需心情值区间的下界（含，默认：20，范围：0-100）
+	# Default: 20
+	# Range: 0 ~ 100
+	laowuPoseHeartMin = 20
+	#老吴姿态事件所需心情值区间的上界（含，默认：30，范围：0-100）
+	# Default: 30
+	# Range: 0 ~ 100
+	laowuPoseHeartMax = 30
+	#女仆被玩家攻击后循环播放 laowupose 动画的时长（秒，默认：4，范围：1-60）
+	# Default: 4
+	# Range: 1 ~ 60
+	laowuPoseDurationSeconds = 4
+
+[pullearEvent]
+	#「扯耳朵（pullear）」事件总开关：true = 开启，false = 关闭（默认：false）。开启后，潜行（蹲下）同时左击一只女仆的头部（已驯服或野生都可以；点击头部不会触发扯尾巴事件）会把女仆传送到玩家前方 1 格并保持在那里，直到松开鼠标左键才结束。事件期间循环播放 pullear.animation.json 里的 pullear 动画并覆盖她的其它动画（受伤动画被压制但受伤红闪保留），女仆不会被击退/不能跳/不能被击飞，每 15 秒用红色气泡和默认聊天色随机说一句三选一台词，并每 pullearSoundIntervalSeconds 秒播放一个 hurt1~hurt7 音效（pullearSoundIndex：0 = 随机，1..7 = 固定）。事件不能与本 mod 其它事件重叠，无冷却。
+	pullearEnabled = false
+	#扯耳朵事件进行中两次受伤音效之间的间隔（秒，默认：1，范围：1-3600）
+	# Default: 1
+	# Range: 1 ~ 3600
+	pullearSoundIntervalSeconds = 1
+	#扯耳朵事件进行中播放哪个受伤音效：0 = 在 hurt1~hurt7 中随机，1..7 = 始终只播放对应的 hurt1~hurt7（默认：0，范围：0-7）
+	# Default: 0
+	# Range: 0 ~ 7
+	pullearSoundIndex = 0
+	#扯耳朵事件进行该秒数后女仆开始受到伤害；在此之前不造成伤害（默认：10，范围：1-3600）
+	# Default: 10
+	# Range: 1 ~ 3600
+	pullearDamageDelaySeconds = 10
+	#扯耳朵事件超过 pullearDamageDelaySeconds 后，女仆每该秒数受到 pullearDamageAmount 点伤害（默认：2，范围：1-3600）
+	# Default: 2
+	# Range: 1 ~ 3600
+	pullearDamageIntervalSeconds = 2
+	#扯耳朵事件超过 pullearDamageDelaySeconds 后，女仆每 pullearDamageIntervalSeconds 秒受到的伤害量（HP），2 = 1 颗心（默认：2，范围：1-1000）
+	# Default: 2
+	# Range: 1 ~ 1000
+	pullearDamageAmount = 2
+
+[tailCircleEvent]
+	#「尾巴转圈（circlewb）」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，在 2 格内发现蛋糕方块（tailCircleCakeBlock；放在零食柜上的蛋糕是普通蛋糕方块，也算）的女仆（已驯服或野生）会持续循环播放 circlewb.animation.json 里的 circlewb 尾巴转圈动画。它是并行动画，会与她其它动画（走/坐/待机等）一起播放，但本 mod 其它动画播放时会被压制（本 mod 动画优先）。无冷却。睡觉或游泳时不触发；受伤会打断它 15 秒。已驯服女仆需要心情高于 stats 段「心情低阈值」（heartLowThreshold，默认 30）才触发；野生女仆总是触发。
+	tailCircleEnabled = true
+	#尾巴转圈功能中女仆视作「蛋糕」的方块 id（默认：minecraft:cake），任意合法方块 id 都可用，例如 'minecraft:candle_cake'。
+	tailCircleCakeBlock = "minecraft:cake"
+
+[loveCakeEvent]
+	#「喜爱蛋糕（爱心 + 蛋糕音效）」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，在 2 格内发现蛋糕方块（loveCakeCakeBlock；放在零食柜上的蛋糕是普通蛋糕方块，也算）的女仆（已驯服或野生）会持续在自己周围冒出爱心粒子（无冷却），并每 loveCakeSoundIntervalSeconds 秒播放一个随机蛋糕音效（maid_cake1~maid_cake7）。睡觉时不触发；受伤会打断它 15 秒。已驯服女仆需要心情高于 stats 段「心情低阈值」（heartLowThreshold，默认 30）才触发；野生女仆总是触发。
+	loveCakeEnabled = true
+	#喜爱蛋糕功能中女仆视作「蛋糕」的方块 id（默认：minecraft:cake），任意合法方块 id 都可用，例如 'minecraft:candle_cake'。
+	loveCakeCakeBlock = "minecraft:cake"
+	#女仆在蛋糕 2 格内停留时，两次随机蛋糕音效（maid_cake1~maid_cake7）之间的间隔（秒，默认：15，范围：1-3600）
+	# Default: 15
+	# Range: 1 ~ 3600
+	loveCakeSoundIntervalSeconds = 15
+
+[companionEvent]
+	#「陪伴主人」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，心情值高于 companionHeartThreshold、睡眠与食欲值都高于各自低阈值（stats 段 sleepLowThreshold / foodLowThreshold）、不在睡觉/游泳/水中、且不在攻击任务（近战/弹幕攻击/三叉戟/弓/弩）中的已驯服女仆，在 companionDetectRange 格内探测到主人并按 companionTriggerProbability 概率触发陪伴事件：她以正常行走速度（不疾跑）走向主人、在 companionArriveRange 格内坐下，并在每次触发时轮换播放 beg、restwithyou 与 sitwithyou 动画。这些动画在她坐着期间持续循环直到事件结束。restwithyou 与 sitwithyou 动画会覆盖她其它动画，但绝不会覆盖 flatten / choke / pullear 动画。她会冒一次爱心粒子、获得 2 点好感度并用粉色气泡（默认聊天色）随机说一句三选一台词。事件在主人离开 companionOwnerExitRange 格或女仆被玩家攻击时结束（被攻击时她会道歉，0.5 秒后逃离主人 companionFleeDistance 格并原地打转 companionFleeCircleSeconds）。冷却为 companionCooldownTicks。该事件不能与本 mod 其它互动事件（御币舞/清理尾巴/打雷求安慰/恐惧/伤心/求睡觉/饿饿/困困/啃尾巴/求摸头/求抱抱/求梳尾巴/卖萌）重叠。
+	companionEnabled = true
+	#陪伴事件触发时已驯服女仆心情必须高于的心情值（默认：60，范围：0-100）
+	# Default: 60
+	# Range: 0 ~ 100
+	companionHeartThreshold = 60
+	#陪伴事件中女仆探测主人的范围（格，圆形距离，默认：8.0，最小：1.0，最大：64.0）
+	# Default: 8.0
+	# Range: 1.0 ~ 64.0
+	companionDetectRange = 8.0
+	#陪伴事件中女仆在坐下前走到主人身边的横向距离（格，默认：3.0，最小：1.0，最大：16.0）
+	# Default: 3.0
+	# Range: 1.0 ~ 16.0
+	companionArriveRange = 3.0
+	#条件全部满足时陪伴事件触发的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	companionTriggerProbability = 0.3
+	#为兼容已有配置文件而保留，已不再使用。现在 beg 动画会在女仆坐着期间持续循环直到陪伴事件结束（默认：8，范围：1-60）
+	# Default: 8
+	# Range: 1 ~ 60
+	companionBegDurationSeconds = 8
+	#同一女仆两次陪伴事件触发之间的冷却（tick），20 tick = 1 秒，1200 tick = 1 分钟（默认：1200，范围：20-72000）
+	# Default: 1200
+	# Range: 20 ~ 72000
+	companionCooldownTicks = 1200
+	#陪伴事件中主人离开坐着的女仆超过该格数时，女仆站起并结束事件（默认：4.0，最小：1.0，最大：16.0）
+	# Default: 4.0
+	# Range: 1.0 ~ 16.0
+	companionOwnerExitRange = 4.0
+	#陪伴事件被玩家攻击结束时，0.5 秒延迟后女仆逃离主人该格数（默认：5.0，最小：1.0，最大：32.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 32.0
+	companionFleeDistance = 5.0
+	#陪伴事件被玩家攻击结束时，女仆逃离主人后原地来回打转的时长（秒，默认：4，范围：1-30）
+	# Default: 4
+	# Range: 1 ~ 30
+	companionFleeCircleSeconds = 4
+	#「陪伴主人」事件与「到你身边睡觉」事件之间的间隔（秒）：其中一个触发后，另一个在该秒数过去前不能触发（两事件共用同一间隔，故不会背靠背接连触发）。0 = 无间隔（默认：60 = 1 分钟，范围：0-72000）
+	# Default: 60
+	# Range: 0 ~ 72000
+	companionSleepWithYouIntervalSeconds = 60
+
+[sleepWithYouEvent]
+	#「到你身边睡觉」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，处于空闲模式（任务 = 空闲）、心情值高于 sleepWithYouHeartThreshold、食欲值高于 stats 低阈值（foodLowThreshold）、不在睡觉/游泳/水中、且不在本 mod 其它互动事件（陪伴/御币舞/清理尾巴/打雷求安慰/恐惧/伤心/求睡觉/饿饿/困困/啃尾巴/求摸头/求抱抱/求梳尾巴/卖萌）中的已驯服女仆，在 sleepWithYouDetectRange 格内探测到主人并按 sleepWithYouTriggerProbability 概率触发事件：她以正常行走速度（不疾跑）走向主人、在 sleepWithYouArriveRange 格内坐下，并用粉色气泡（默认聊天色）随机说一句三选一台词。然后她会持续循环播放 sleepwithyou1~8 之一（sleepwithyou.animation.json）：睡眠值低于 sleepWithYouSleepBoundary 时播 sleepwithyou1~4 之一，否则播 sleepwithyou5~8 之一，每次触发按 1->2->3->4（或 5->6->7->8）轮换。这些动画覆盖她其它动画但绝不覆盖 flatten / choke / pullear 动画。事件在主人离开 sleepWithYouOwnerExitRange 格或女仆被玩家攻击时结束（被攻击时她道歉，0.5 秒后逃离主人 sleepWithYouFleeDistance 格并原地打转 sleepWithYouFleeCircleSeconds）。冷却为 sleepWithYouCooldownTicks。
+	sleepWithYouEnabled = true
+	#触发「到你身边睡觉」事件时已驯服女仆心情必须高于的心情值（默认：50，范围：0-100）
+	# Default: 55
+	# Range: 0 ~ 100
+	sleepWithYouHeartThreshold = 55
+	#「到你身边睡觉」事件中女仆探测主人的范围（格，圆形距离，默认：8.0，最小：1.0，最大：64.0）
+	# Default: 8.0
+	# Range: 1.0 ~ 64.0
+	sleepWithYouDetectRange = 8.0
+	#「到你身边睡觉」事件中女仆在坐下前走到主人身边的横向距离（格，默认：3.0，最小：1.0，最大：16.0）
+	# Default: 3.0
+	# Range: 1.0 ~ 16.0
+	sleepWithYouArriveRange = 3.0
+	#条件全部满足时「到你身边睡觉」事件触发的概率（0.0-1.0），0 = 关闭（默认：0.3）
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	sleepWithYouTriggerProbability = 0.3
+	#同一女仆两次「到你身边睡觉」事件触发之间的冷却（tick），20 tick = 1 秒，1200 tick = 1 分钟（默认：1200，范围：20-72000）
+	# Default: 1200
+	# Range: 20 ~ 72000
+	sleepWithYouCooldownTicks = 1200
+	#「到你身边睡觉」事件中主人离开坐着的女仆超过该格数时，女仆站起并结束事件（默认：4.0，最小：1.0，最大：16.0）
+	# Default: 4.0
+	# Range: 1.0 ~ 16.0
+	sleepWithYouOwnerExitRange = 4.0
+	#「到你身边睡觉」事件被玩家攻击结束时，0.5 秒延迟后女仆逃离主人该格数（默认：6.0，最小：1.0，最大：32.0）
+	# Default: 6.0
+	# Range: 1.0 ~ 32.0
+	sleepWithYouFleeDistance = 6.0
+	#「到你身边睡觉」事件被玩家攻击结束时，女仆逃离主人后原地来回打转的时长（秒，默认：3，范围：1-30）
+	# Default: 3
+	# Range: 1 ~ 30
+	sleepWithYouFleeCircleSeconds = 3
+	#「到你身边睡觉」事件的睡眠值分界：女仆睡眠值低于该值时循环播放 sleepwithyou1~4 之一，否则（≥ 该值）循环播放 sleepwithyou5~8 之一（默认：50，范围：0-100）
+	# Default: 50
+	# Range: 0 ~ 100
+	sleepWithYouSleepBoundary = 50
+	#「到你身边睡觉」事件中女仆坐在主人身边时，两次爱心粒子爆发的间隔（秒）。她坐下时会立刻爆发一次爱心（连同 +2 好感度），然后进入该秒数的冷却（默认：30，范围：1-3600）
+	# Default: 30
+	# Range: 1 ~ 3600
+	sleepWithYouHeartIntervalSeconds = 30
+
+[moreExpressionEvent]
+	#「更多表情（sad/wuyu）」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，心情值低于 stats 段「心情低阈值」（heartLowThreshold，默认 30）的已驯服女仆会随机循环播放 expression.animation.json 里的 sad 或 wuyu 动画 moreExpressionDurationSeconds 秒。它是并行动画，会与她其它动画（走/坐/待机等）一起播放，但本 mod 其它可由女仆自身触发的事件进行时不能触发（互斥），且在女仆处于残血（lost）状态或饶命（raoming）状态时不触发，也不会与害怕武器功能同时播放。播放期间被玩家攻击会打断它。冷却为 moreExpressionCooldownSeconds。
+	moreExpressionEnabled = true
+	#一旦触发，女仆循环播放 sad/wuyu「更多表情」动画的时长（秒，默认：15，范围：1-3600）
+	# Default: 15
+	# Range: 1 ~ 3600
+	moreExpressionDurationSeconds = 15
+	#同一女仆两次「更多表情」触发之间的冷却（秒，默认：60 = 1 分钟，范围：1-72000）
+	# Default: 60
+	# Range: 1 ~ 72000
+	moreExpressionCooldownSeconds = 60
+
+[afraidWeaponEvent]
+	#「害怕武器」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，头部处于手持「除钻石剑以外武器」（剑/斧物品标签）的玩家 5 格（圆形距离）内、且女仆能看到（有视线）该玩家超过 afraidWeaponWatchSeconds 秒的女仆（已驯服或野生）会循环播放 afraid.animation.json 里的 afraid 动画 afraidWeaponDurationSeconds 秒。它是并行动画，会与她其它动画（走/坐/待机等）一起播放，但本 mod 其它可由女仆自身触发的事件进行时不能触发（互斥），且在女仆处于残血（lost）状态或饶命（raoming）状态时不触发，也不会与更多表情功能同时播放。播放期间被玩家攻击会打断它。冷却为 afraidWeaponCooldownSeconds。
+	afraidWeaponEnabled = true
+	#女仆在触发害怕武器功能前，必须连续看到（5 格内）一名手持除钻石剑以外武器的玩家的时长（秒）。若条件中断（玩家离开范围/放下武器/视线被挡/另一事件开始）则观看计时重置（默认：6，范围：1-3600）
+	# Default: 6
+	# Range: 1 ~ 3600
+	afraidWeaponWatchSeconds = 6
+	#一旦害怕武器功能触发，女仆循环播放 afraid 动画的时长（秒，默认：10，范围：1-3600）
+	# Default: 10
+	# Range: 1 ~ 3600
+	afraidWeaponDurationSeconds = 10
+	#同一女仆两次「害怕武器」触发之间的冷却（秒，默认：60 = 1 分钟，范围：1-72000）
+	# Default: 60
+	# Range: 1 ~ 72000
+	afraidWeaponCooldownSeconds = 60
+
+[fleeEvent]
+	#「逃离事件」总开关：true = 开启，false = 关闭（默认：true）。开启后，心情值低于 fleeHeartThreshold 且在 fleeDetectRange 格（圆形距离）内探测到主人的已驯服女仆会逃离：她先受 2 点普通伤害，然后用红色气泡（默认聊天色）随机说一句九选一的害怕台词、打开她的回家模式开关（以免跟随主人）、以正常行走速度（不疾跑）沿 fleeDistance 格（每低于 fleeHeartThreshold 10 点心情加 fleeDistancePer10Heart 格，从触发值起算）远离主人，并播放 fleeScareDurationSeconds 秒 scare 动画（scare 在 parallel7 槽位播放，可与她其它动画共存）。本 mod 其它可由女仆自身触发的事件进行时不能触发。冷却为 fleeCooldownSeconds（默认 180 = 3 分钟）。
+	fleeEnabled = true
+	#已驯服女仆可触发「逃离事件」的心情值上限，女仆心情严格小于该值时会逃离。逃离距离从该触发值起算：每低于它 10 点心情加 fleeDistancePer10Heart 格（默认：30，范围：0-100）
+	# Default: 30
+	# Range: 0 ~ 100
+	fleeHeartThreshold = 30
+	#触发「逃离事件」时女仆探测主人的范围（格，圆形距离，默认：5.0，最小：1.0，最大：64.0）
+	# Default: 5.0
+	# Range: 1.0 ~ 64.0
+	fleeDetectRange = 5.0
+	#「逃离事件」中女仆远离主人的基础距离（格，圆形距离），每低于 fleeHeartThreshold 10 点心情加 fleeDistancePer10Heart 格（从触发值起算，默认：6.0，最小：1.0，最大：64.0）
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	fleeDistance = 6.0
+	#「逃离事件」中每低于 fleeHeartThreshold 10 点心情额外增加的逃离距离（格，从触发值起算，按整数步：低 1~9 = 不加，低 10~19 = 1 步，以此类推，默认：2.0，最小：0.0，最大：32.0）
+	# Default: 2.0
+	# Range: 0.0 ~ 32.0
+	fleeDistancePer10Heart = 2.0
+	#同一女仆两次「逃离事件」触发之间的冷却（秒），设为 0 无冷却（默认：180 = 3 分钟，范围：0-3600）
+	# Default: 180
+	# Range: 0 ~ 3600
+	fleeCooldownSeconds = 180
+	#与「逃离事件」一起播放的 scare 动画（scare.animation.json）时长（秒）。scare 在 parallel7 槽位播放，可与女仆其它动画一起播放。设为 0 则不播放 scare 动画（女仆仍会逃离）（默认：15，最小：0，最大：3600）
+	# Default: 15
+	# Range: 0 ~ 3600
+	fleeScareDurationSeconds = 15
+
+[escapeAttackEvent]
+	#「逃离攻击反应」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，心情值低于 escapeAttackHeartThreshold 且被主人攻击次数超过 escapeAttackHitCount（在 escapeAttackHitWindowSeconds 窗口内计数）的已驯服女仆会反应：她用红色气泡（默认聊天色）随机说一句九选一的道歉台词、等待 0.5 秒，然后以正常行走速度（不疾跑）沿 escapeAttackFleeDistance 格（圆形距离）远离主人，再在以逃生点为圆心、半径 escapeAttackCircleRadius 格处来回踱步 escapeAttackCircleSeconds 秒。本 mod 其它可由女仆自身触发的事件进行时不能触发。冷却为 escapeAttackCooldownSeconds（默认 60 = 1 分钟）。
+	escapeAttackEnabled = true
+	#已驯服女仆可触发「逃离攻击反应」事件的心情值上限，女仆心情严格小于该值时会反应（默认：20，范围：0-100）
+	# Default: 20
+	# Range: 0 ~ 100
+	escapeAttackHeartThreshold = 20
+	#主人必须命中女仆多少次女仆才能触发「逃离攻击反应」事件，仅在主人攻击次数严格大于该值时触发（例如默认 6，第 7 次主人攻击可触发）。命中在距上一次命中 escapeAttackHitWindowSeconds 秒内计数（间隔更久会清零，女仆会「忘记」旧的殴打）。每次事件触发后计数归零（默认：6，范围：0-100）
+	# Default: 6
+	# Range: 0 ~ 100
+	escapeAttackHitCount = 6
+	#「逃离攻击反应」事件中女仆以正常行走速度（不疾跑）远离主人的距离（格，圆形距离，默认：8.0，最小：1.0，最大：64.0）
+	# Default: 8.0
+	# Range: 1.0 ~ 64.0
+	escapeAttackFleeDistance = 8.0
+	#「逃离攻击反应」事件中女仆到达逃生点后，以该格数为半径来回踱步的圆圈，持续 escapeAttackCircleSeconds 秒（默认：3.0，最小：0.0，最大：32.0）
+	# Default: 3.0
+	# Range: 0.0 ~ 32.0
+	escapeAttackCircleRadius = 3.0
+	#「逃离攻击反应」事件中女仆在逃生点周围（半径 escapeAttackCircleRadius）来回踱步的时长（秒，默认：4，范围：1-120）
+	# Default: 4
+	# Range: 1 ~ 120
+	escapeAttackCircleSeconds = 4
+	#同一女仆两次「逃离攻击反应」事件触发之间的冷却（秒），设为 0 无冷却（默认：60 = 1 分钟，范围：0-3600）
+	# Default: 60
+	# Range: 0 ~ 3600
+	escapeAttackCooldownSeconds = 60
+	#用于统计主人对女仆攻击次数的「逃离攻击反应」事件时间窗（秒）。若一次命中距上一次命中超过该秒数，则计数清零（女仆会「忘记」旧的殴打）（默认：120 = 2 分钟，范围：1-7200）
+	# Default: 120
+	# Range: 1 ~ 7200
+	escapeAttackHitWindowSeconds = 120
+
+[hangMaidEvent]
+	#「把女仆挂上肉钩」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，玩家先用拴绳拴住一只女仆（已驯服和野生都行），再用空手右键 Butchercraft 肉钩，就把该女仆挂到钩下：拴绳被解开并返还一根拴绳、女仆心情值减 10、被钉在肉钩方块从上往下 1/4 处（头贴近钩底，可用 hangMaidYOffset 调偏移），挂着时持续循环播放 hangbyhook 动画、每 hangSpeakIntervalSeconds 用红色气泡（默认聊天色）随机说一句四选一害怕台词、每 hangSoundIntervalSeconds 播放一个随机 hurt1~hurt7 音效、每 hangPoisonIntervalSeconds 收到 5 秒中毒 I（先中毒再进入冷却）、不会被击退/击飞/跳起、对肉钩造成的窒息免疫。被玩家攻击时会播放 struggle 动画 hangStruggleDurationSeconds 秒然后回到 hangbyhook 并说一句四选一道歉台词。该功能无冷却。当肉钩方块被破坏、女仆被鞍抱起（成为骑乘者）、或被本 mod 的扯尾巴（pullwb）/扯耳朵（pullear）/掐死（choke）功能强行分开时，女仆退出挂起状态。
+	hangMaidEnabled = true
+	#应用到女仆头部锚在肉钩下方位置的额外垂直偏移（格）。正值让女仆向下移（离钩更远），负值让女仆向上移（离钩更近）。默认锚点：肉钩方块顶部向下 1/4 格（钩方块顶部 y 减 0.25）（默认：0.0，最小：-10.0，最大：10.0）
+	# Default: 0.0
+	# Range: -10.0 ~ 10.0
+	hangMaidYOffset = 0.0
+	#挂着的女仆被玩家攻击后播放 struggle 动画（struggle.animation.json）的时长（秒），播完后停止挣扎并回到循环播放 hangbyhook 动画（默认：10，范围：1-3600）
+	# Default: 10
+	# Range: 1 ~ 3600
+	hangStruggleDurationSeconds = 10
+	#挂着的女仆挂起期间说害怕台词的间隔（秒，用红色气泡、默认聊天色随机说一句四选一台词，默认：20，范围：1-3600）
+	# Default: 20
+	# Range: 1 ~ 3600
+	hangSpeakIntervalSeconds = 20
+	#挂着的女仆挂起期间收到中毒 I 的间隔（秒）。先施加中毒（持续 hangPoisonDurationSeconds），之后才进入该秒数的冷却（先中毒再冷却，默认：60 = 1 分钟，范围：5-7200）
+	# Default: 60
+	# Range: 5 ~ 7200
+	hangPoisonIntervalSeconds = 60
+	#挂着的女仆挂起期间每 hangPoisonIntervalSeconds 收到的中毒 I 效果时长（秒，默认：5，范围：1-3600）
+	# Default: 5
+	# Range: 1 ~ 3600
+	hangPoisonDurationSeconds = 5
+	#挂着的女仆挂起期间播放随机 hurt1~hurt7 音效的间隔（秒，每个间隔播放一个随机音效，经女仆音效管线播放，默认：5，范围：1-3600）
+	# Default: 5
+	# Range: 1 ~ 3600
+	hangSoundIntervalSeconds = 5
+
+[hangTypeEvent]
+	#「把女仆吊到肉钩下（吊起）」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，玩家先用拴绳拴住一只女仆（已驯服和野生都行），再<b>在主手额外拿着一根拴绳</b>时右键 Butchercraft 肉钩，就把该女仆吊到钩下（这不同于要求空手右键的「挂女仆」功能）：拴绳被解开并返还一根拴绳、女仆心情值减 10、被钉在肉钩方块从上往下 1/4 处（头贴近钩底，可用 hangTypeYOffset 调偏移），吊着时持续循环播放 hangtype 动画、每 hangTypeSpeakIntervalSeconds 说一句四选一害怕台词、每 hangTypeSoundIntervalSeconds 播放一个随机 hurt1~hurt7 音效、不会被击退/击飞/跳起、不会传送到主人身边、无视方块视线、对肉钩造成的窒息免疫。被玩家攻击时会说一句四选一道歉台词（每次命中一次）。该功能无冷却。当肉钩方块被破坏、女仆被鞍抱起（成为骑乘者）、或被本 mod 的扯尾巴（pullwb）/扯耳朵（pullear）/掐死（choke）功能强行分开时，女仆退出吊起状态。吊起期间，本 mod 其它可由女仆自身触发的互动都不能开始。
+	hangTypeEnabled = true
+	#应用到女仆头部锚在肉钩下方位置的额外垂直偏移（格）。正值让女仆向下移（离钩更远），负值让女仆向上移（离钩更近）。默认锚点：肉钩方块顶部向下 1/4 格（钩方块顶部 y 减 0.25）（默认：0.0，最小：-10.0，最大：10.0）
+	# Default: 0.0
+	# Range: -10.0 ~ 10.0
+	hangTypeYOffset = 0.0
+	#被吊起的女仆吊起期间说害怕台词的间隔（秒，用红色气泡、默认聊天色随机说一句四选一台词，默认：20，范围：1-3600）
+	# Default: 20
+	# Range: 1 ~ 3600
+	hangTypeSpeakIntervalSeconds = 20
+	#被吊起的女仆吊起期间播放随机 hurt1~hurt7 音效的间隔（秒，每个间隔播放一个随机音效，经女仆音效管线播放，默认：5，范围：1-3600）
+	# Default: 5
+	# Range: 1 ~ 3600
+	hangTypeSoundIntervalSeconds = 5
+
+[mercyEvent]
+	#「怜悯事件」总开关：true = 开启，false = 关闭（默认：true）。开启后，在 mercyDetectRange 格（圆形距离）内发现另一位女仆正挂在 Butchercraft 肉钩上、又在 mercyDetectRange 格内发现主人的已驯服女仆，会以正常行走速度（不疾跑）走向主人，直到距主人 mercyArriveRange 格（横向距离）内，然后播放 mercy 动画（mercy.animation.json）mercyDurationSeconds 秒。播放 mercy 动画期间她不能移动（导航停止且取消击退）但可以转身面向主人，并用红色气泡（默认聊天色）随机说一句六选一哀求台词。每次触发减 mercyHeartCost 点心情。事件冷却为 mercyCooldownSeconds（默认 120 = 2 分钟）。本 mod 其它可由女仆自身触发的事件进行时不能触发，本事件进行时也不能触发任何自身触发事件。mercy 动画覆盖她其它动画，但不会覆盖 flatten / choke / pullear 动画。
+	mercyEnabled = true
+	#触发「怜悯事件」时女仆探测另一位挂在 Butchercraft 肉钩上的女仆的范围（格，圆形距离），主人也以同样范围探测（默认：8.0，最小：1.0，最大：64.0）
+	# Default: 8.0
+	# Range: 1.0 ~ 64.0
+	mercyDetectRange = 8.0
+	#「怜悯事件」中女仆在开始播放 mercy 动画前走到距主人的距离（格，横向距离，默认：3.0，最小：1.0，最大：64.0）
+	# Default: 3.0
+	# Range: 1.0 ~ 64.0
+	mercyArriveRange = 3.0
+	#「怜悯事件」中 mercy 动画（mercy.animation.json）播放的时长（秒）。播放期间女仆不能移动但可转身面向主人（默认：15，范围：1-3600）
+	# Default: 15
+	# Range: 1 ~ 3600
+	mercyDurationSeconds = 15
+	#同一女仆两次「怜悯事件」触发之间的冷却（秒），设为 0 无冷却（默认：120 = 2 分钟，范围：0-3600）
+	# Default: 120
+	# Range: 0 ~ 3600
+	mercyCooldownSeconds = 120
+	#「怜悯事件」每次触发从女仆身上扣除的心情值点数，设为 0 无心情消耗（默认：5，范围：0-100）
+	# Default: 5
+	# Range: 0 ~ 100
+	mercyHeartCost = 5
+
+[leashEvent]
+	#「被拴绳拴住（leash）」功能总开关：true = 开启，false = 关闭（默认：false = 0）。开启后，被拴绳拴住的女仆（已驯服或野生）会持续循环播放原版女仆的 game_lost 动画，并每 leashSpeakIntervalSeconds 用红色气泡（默认聊天色）随机说一句十一选一害怕台词。已驯服女仆被拴住时还会每 leashHeartCostCooldownSeconds 掉 2 点心情。拴绳一被移除女仆立即恢复正常（清空动画）。该拴绳动画不会覆盖 flatten / choke / pullear 动画。
+	leashEnabled = false
+	#被拴住的女仆拴住期间说随机害怕台词的间隔（秒，默认：20，范围：1-3600）
+	# Default: 20
+	# Range: 1 ~ 3600
+	leashSpeakIntervalSeconds = 20
+	#被拴住的已驯服女仆拴住期间两次心情扣减（每次 2 点）之间的冷却（秒），设为 0 关闭心情扣减（默认：180 = 3 分钟，范围：0-3600）
+	# Default: 180
+	# Range: 0 ~ 3600
+	leashHeartCostCooldownSeconds = 180
+
+[leashInteractionEvent]
+	#「看到别家女仆被拴（leash interaction）」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，在 leashInteractionDetectRange 格（圆形距离）内发现另一位被拴绳拴住的女仆（已驯服或野生）的已驯服女仆，会用红色气泡（默认聊天色）随机说一句九选一同情台词并掉 1 点心情。冷却为 leashInteractionCooldownSeconds。
+	leashInteractionEnabled = true
+	#触发「leash interaction」事件时已驯服女仆探测另一位被拴住女仆的范围（格，圆形距离，默认：6.0，最小：1.0，最大：64.0）
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	leashInteractionDetectRange = 6.0
+	#同一女仆两次「leash interaction」事件触发之间的冷却（秒），设为 0 无冷却（默认：180 = 3 分钟，范围：0-3600）
+	# Default: 180
+	# Range: 0 ~ 3600
+	leashInteractionCooldownSeconds = 180
+
+[lostStateEvent]
+	#「残血（lost）」状态功能总开关：true = 开启，false = 关闭（默认：true）。开启后，当前血量低于最大血量 lostHealthPercent% 的女仆（已驯服或野生）会持续循环播放 lost.animation.json 里的 lost 动画之一（lost1 / lost2 / lost3 / lost4）。该功能无冷却：血量低时播放、血量恢复立即停止。残血期间女仆不能触发「陪伴」事件、「到你身边睡觉」事件、御币舞事件或「卖萌请求」事件。
+	lostEnabled = true
+	#触发「残血（lost）」状态的血量阈值（占最大血量的百分比）。女仆当前血量严格小于该最大血量百分比时视为残血（默认：35，范围：1-100）
+	# Default: 35
+	# Range: 1 ~ 100
+	lostHealthPercent = 35
+	#已驯服女仆「残血（lost）」状态的心情高阈值（默认：70）。女仆心情值高于该值时播放 lost1 或 lost2（随机）；在 lostHeartLowThreshold 与该值之间时播放 lost3；低于 lostHeartLowThreshold 时播放 lost4。
+	# Default: 70
+	# Range: 0 ~ 100
+	lostHeartHighThreshold = 70
+	#已驯服女仆「残血（lost）」状态的心情低阈值（默认：30）。女仆心情值低于该值时播放 lost4；在该值与 lostHeartHighThreshold 之间时播放 lost3。（野生女仆总是随机播放 lost3 或 lost4，忽略心情。）
+	# Default: 30
+	# Range: 0 ~ 100
+	lostHeartLowThreshold = 30
+
+[raomingStateEvent]
+	#「饶命（raoming）」状态功能总开关：true = 开启，false = 关闭（默认：true）。开启后，当前血量低于最大血量 raomingHealthPercent% 的女仆（已驯服或野生）会持续循环播放 raoming.animation.json 里的 raoming 动画之一（raoming1 / raoming2 / raoming3）。该功能无冷却：血量低时播放、血量恢复立即停止。女仆坐下、行走或游泳时不播放（进入这些状态 raoming 动画会停止，回到空闲时再恢复）。饶命状态进行中女仆不能触发「陪伴」事件、「到你身边睡觉」事件、御币舞事件或「卖萌请求」事件；饶命状态进行中女仆也不能进入「残血（lost）」状态。
+	raomingEnabled = true
+	#触发「饶命（raoming）」状态的血量阈值（占最大血量的百分比）。女仆当前血量严格小于该最大血量百分比时视为处于饶命状态（默认：25，范围：1-100）
+	# Default: 25
+	# Range: 1 ~ 100
+	raomingHealthPercent = 25
+	#已驯服女仆「饶命（raoming）」状态的心情高阈值（默认：70）。女仆心情值高于该值时播放 raoming1；在 raomingHeartLowThreshold 与该值之间时播放 raoming2；低于 raomingHeartLowThreshold 时播放 raoming3。
+	# Default: 70
+	# Range: 0 ~ 100
+	raomingHeartHighThreshold = 70
+	#已驯服女仆「饶命（raoming）」状态的心情低阈值（默认：30）。女仆心情值低于该值时播放 raoming3；在该值与 raomingHeartHighThreshold 之间时播放 raoming2。（野生女仆总是随机播放 raoming2 或 raoming3，忽略心情。）
+	# Default: 30
+	# Range: 0 ~ 100
+	raomingHeartLowThreshold = 30
+
+[begFoodEvent]
+	#「乞求食物事件」总开关：true = 开启，false = 关闭（默认：true）。开启后，心情值高于 stats 段心情低阈值、食欲值低于 stats 段食欲低阈值的已驯服女仆，在主人于 begFoodDetectRange 格（圆形距离）内手持食物时，会以正常行走速度跟着主人、循环播放女仆原生 beg 动画，并每 begFoodSpeakIntervalSeconds 秒乞求一次食物。
+	begFoodEnabled = true
+	#两次「乞求食物事件」触发之间的冷却（秒，默认：30）。一次乞求事件开始后，女仆要等该冷却过去才再开始新的一次。
+	# Default: 30
+	# Range: 0 ~ 3600
+	begFoodCooldownSeconds = 30
+	#女仆探测主人手持食物以开始跟随乞求的范围（格，圆形距离，默认：6）
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	begFoodDetectRange = 6.0
+	#女仆乞求食物期间两次乞求台词之间的间隔（秒，默认：15）
+	# Default: 15
+	# Range: 1 ~ 3600
+	begFoodSpeakIntervalSeconds = 15
+	#当手持食物的主人距离乞求的女仆超过该格数、或主人不再手持食物时，「乞求食物事件」结束（女仆停止跟随与乞求，默认：12）
+	# Default: 12.0
+	# Range: 1.0 ~ 128.0
+	begFoodFollowStopRange = 12.0
+
+[eatTogetherEvent]
+	#「一起开饭（#开饭啦）」事件总开关：true = 开启，false = 关闭（默认：true）。开启后，在聊天框输入 #开饭啦 会让该玩家在 eatTogetherRange 格内的每只已驯服女仆开始一起开饭流程（坐在 kaleidoscope_cookery 桌子前的椅子上、桌子空着时乞求食物、随后与主人一起吃掉放到桌上的食物）。心情值低于 stats 段心情低阈值的女仆会先恳求获准入席（主人可用空手右键她打开邀请面板）。
+	eatTogetherEnabled = true
+	#输入 #开饭啦 时玩家周围让已驯服女仆加入「一起开饭」事件的范围（格，圆形距离），也是为这些女仆搜索椅子/桌子（kaleidoscope_cookery）的范围（默认：24）
+	# Default: 24.0
+	# Range: 1.0 ~ 128.0
+	eatTogetherRange = 24.0
+	#低心情女仆在恳求入席期间被主人拒绝邀请或被打伤后，以正常行走速度远离主人的距离（格，默认：10）
+	# Default: 10.0
+	# Range: 1.0 ~ 128.0
+	eatTogetherFleeRange = 10.0
+	#「一起开饭」事件中女仆走向找到的椅子时，一旦她到椅子中心的横向距离不大于该格数就坐下（默认：2）。调大可让她离得更远就坐下（当地形停在椅子斜对角一格导致偶尔卡在椅旁时有帮助）。
+	# Default: 2.0
+	# Range: 0.5 ~ 16.0
+	eatTogetherChairSitRange = 2.0
+	#「一起开饭」邀请面板（主人右键低心情女仆时显示的客户端 GUI）：面板宽度缩放系数。<1 变窄，>1 变宽（默认：0.84）
+	# Default: 0.84
+	# Range: 0.2 ~ 3.0
+	eatTogetherInvitePanelWidthScale = 0.84
+	#「一起开饭」邀请面板（客户端 GUI）：面板长度/高度缩放系数。>1 变高变长，<1 变矮（默认：1.2）
+	# Default: 1.2
+	# Range: 0.2 ~ 3.0
+	eatTogetherInvitePanelHeightScale = 1.2
+	#「一起开饭」邀请面板（客户端 GUI）：左侧实体预览框的缩放系数。<1 缩小框，>1 放大（默认：0.85）
+	# Default: 0.85
+	# Range: 0.2 ~ 3.0
+	eatTogetherInvitePreviewScale = 0.85
+	#「一起开饭」邀请面板（客户端 GUI）：预览框内渲染的真实女仆实体大小（像素）。越大实体越大（默认：46）
+	# Default: 46.0
+	# Range: 10.0 ~ 300.0
+	eatTogetherInviteEntitySize = 46.0
+	#「一起开饭」邀请面板（客户端 GUI）：在自动计算的提示文字位置基础上增加的水平偏移（像素，可为负，默认：0）。可用来左右微调文字。
+	# Default: 0
+	# Range: -400 ~ 400
+	eatTogetherInviteTextOffsetX = 0
+	#「一起开饭」邀请面板（客户端 GUI）：在自动计算的提示文字位置基础上增加的垂直偏移（像素，可为负，默认：0）。可用来上下微调文字。
+	# Default: 0
+	# Range: -400 ~ 400
+	eatTogetherInviteTextOffsetY = 0
+	#「一起开饭」邀请面板（客户端 GUI）：在自动计算的两个按钮 X 基础上增加的水平偏移（像素，可为负，默认：0）。可用来左右移动按钮。
+	# Default: 0
+	# Range: -400 ~ 400
+	eatTogetherInviteButtonOffsetX = 0
+	#「一起开饭」邀请面板（客户端 GUI）：在自动计算的两个按钮 Y 基础上增加的垂直偏移（像素，可为负，默认：0）。可用来上下移动按钮。
+	# Default: 0
+	# Range: -400 ~ 400
+	eatTogetherInviteButtonOffsetY = 0
+
+[bellBegEvent]
+	#「铃铛乞求事件」总开关：true = 开启，false = 关闭（默认：true）。开启后，铃铛被抢走（bow 缩放为 0，见 MaidBellHandler 的 winefox_bell 功能）的酒狐女仆，在 bellBegDetectRange 格内发现手持酒狐铃铛（winefox_bell）的玩家时，会循环播放 painfulbeg 动画跟着那位玩家并乞求拿回铃铛。
+	bellBegEnabled = true
+	#两次「铃铛乞求事件」触发之间的冷却（秒，默认：30）。一次乞求事件开始后，女仆要等该冷却过去才再开始新的一次。
+	# Default: 30
+	# Range: 0 ~ 3600
+	bellBegCooldownSeconds = 30
+	#女仆探测手持酒狐铃铛（winefox_bell）的玩家以开始跟随乞求的范围（格，圆形距离，默认：6）
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	bellBegDetectRange = 6.0
+	#女仆乞求期间两次乞求台词之间的间隔（秒，默认：25）
+	# Default: 25
+	# Range: 1 ~ 3600
+	bellBegSpeakIntervalSeconds = 25
+	#当乞求的女仆周围该格数内没有任何手持酒狐铃铛（winefox_bell）的玩家时，乞求事件结束（女仆停止跟随与乞求，默认：12）
+	# Default: 12.0
+	# Range: 1.0 ~ 128.0
+	bellBegFollowStopRange = 12.0
+
+[lostBellAnimEvent]
+	#「丢铃铛动画」（女仆的酒狐铃铛 winefox_bell 被铁剑剪掉后播放的动画）总开关：true = 开启，false = 关闭（默认：true）
+	lostBellAnimEnabled = true
+	#女仆的酒狐铃铛 winefox_bell 被铁剑剪掉后循环播放 lostbell 动画的时长（秒，默认：10）
+	# Default: 10
+	# Range: 1 ~ 3600
+	lostBellAnimDurationSeconds = 10
+	#心情/心情值阈值，低于该值时 lostbell 动画只播放 lostbell6。若女仆心情值严格低于该阈值，只播放 lostbell6 动画；否则从其余 lostbell1/2/4/5/6 动画中随机挑选（默认：20，范围：0-100）
+	# Default: 20
+	# Range: 0 ~ 100
+	lostBellAnimHeartThreshold = 20
+
+[pullbackBellEvent]
+	#「回拉铃铛」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，若酒狐铃铛（winefox_bell）被剪掉（bow 缩放为 0，见 MaidBellHandler 的 winefox_bell 功能）的女仆自己背包/主手/副手里还有备用酒狐铃铛（winefox_bell），她会把它放到主手、完整播放一次 pullbackbell 动画，播完后恢复她的 bow 缩放并消耗那个酒狐铃铛。
+	pullbackBellEnabled = true
+	#女仆恢复 bow 并消耗备用酒狐铃铛（winefox_bell）前，pullbackbell 动画播放的时长（秒，默认：3；该动画本身长约 2.75 秒）
+	# Default: 3
+	# Range: 1 ~ 60
+	pullbackBellAnimDurationSeconds = 3
+
+[silencesStickEvent]
+	#「禁言棍」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，玩家用禁言棍（silences_stick，一把剑）击中女仆时，会打断女仆当前正在播放的（非受伤）音效并让她禁言 silencesStickSilenceSeconds 秒（禁言期间女仆不能发出人声/自定义女仆音效，但受伤音效不会被禁言）。每次命中还会让女仆用黑色气泡（不发聊天消息）随机说一句六选一道歉台词。
+	silencesStickEnabled = true
+	#女仆被禁言棍（silences_stick）击中后被禁言的时长（秒）。禁言期间女仆不能发出人声/自定义女仆音效（maid_haiqi / maid_cake* / maid_bell / maid_hit / 环境等），但受伤音效不会被禁言（默认：10，范围：1-3600）
+	# Default: 10
+	# Range: 1 ~ 3600
+	silencesStickSilenceSeconds = 10
+	#禁言棍命中前的时间窗（tick，20 tick = 1 秒），窗内女仆此前播放过的自定义女仆语音被视为「正在播放」并会被打断。一次命中会打断该时间窗内播放的所有非受伤女仆音效（待机/攻击/远程/弹幕/农作/喂食/剪刀/挤奶/举火把/喂动物/灭火/扫雪/破方块/熔炉/酿造模式、find_target/驯服/拾取物品/game_win/game_lost、热/冷/雨/雪/早/晚环境，以及本 mod 自带的 maid_haiqi/maid_cake*/maid_bell/maid_hit 附加音效）；受伤音效永远不会被打断（默认：200 = 10 秒，范围：1-200）
+	# Default: 200
+	# Range: 1 ~ 200
+	silencesStickInterruptWindowTicks = 200
+
+[interruptSleepEvent]
+	#「打断睡觉动画」功能总开关：true = 开启，false = 关闭（默认：true）。开启后，若女仆在其作息表的睡觉时间内睡觉且睡眠被打断（她醒来），她会播放 rope 动画 interruptSleepRopeDurationSeconds 秒、冒一次 angry_villager 与 damage_indicator 粒子、并随机说一句六选一困倦台词。对已驯服与野生女仆都生效。无冷却：要再次触发，女仆必须先再次入睡再被打断。每次触发让已驯服女仆心情减 1。
+	interruptSleepEnabled = true
+	#女仆睡眠被打断后 rope 动画播放的时长（秒，默认：5）
+	# Default: 5
+	# Range: 1 ~ 60
+	interruptSleepRopeDurationSeconds = 5
+
+[winefoxfurBedFeature]
+	#「酒狐毛制女仆床睡觉」功能总开关：true = 开启，false = 关闭（默认：true）。(已驯服的)女仆睡在 winefoxfur_bed（摆在世界里且被女仆休息 AI 认可的女仆床）上时，每 winefoxfurBedFavorCooldownMinutes 分钟冒一次爱心并获得好感度；且若她在睡觉期间心情值（Maid Stats 心情，0-100）低于 winefoxfurBedMoodDamageThreshold，则每 winefoxfurBedMoodDamageIntervalSeconds 秒受到 winefoxfurBedMoodDamageAmount 点伤害（两者均可在此配置）。
+	winefoxfurBedSleepEnabled = true
+	#女仆每次睡在酒狐毛制女仆床上且好感冷却已过时获得的好感度（好感度，默认：2）
+	# Default: 2
+	# Range: -100 ~ 100
+	winefoxfurBedFavorDelta = 2
+	#睡在酒狐毛制女仆床上的两次好感度获取之间的冷却（分钟，默认：20）
+	# Default: 20
+	# Range: 1 ~ 1440
+	winefoxfurBedFavorCooldownMinutes = 20
+	#设为 true 时，心情值低于 winefoxfurBedMoodDamageThreshold 的女仆睡在酒狐毛制女仆床上会受伤（默认：true）
+	winefoxfurBedMoodDamageEnabled = true
+	#心情值（Maid Stats 心情，0-100）低于该值时，睡在酒狐毛制女仆床上的女仆会受伤。心情值大于等于该阈值时绝不受伤（默认：30）
+	# Default: 30
+	# Range: 0 ~ 100
+	winefoxfurBedMoodDamageThreshold = 30
+	#低心情女仆持续睡在酒狐毛制女仆床时两次受伤之间的间隔（秒，默认：5）
+	# Default: 5
+	# Range: 1 ~ 3600
+	winefoxfurBedMoodDamageIntervalSeconds = 5
+	#低心情女仆睡在酒狐毛制女仆床上每次受伤受到的伤害量（默认：2，半颗心）
+	# Default: 2
+	# Range: 1 ~ 100
+	winefoxfurBedMoodDamageAmount = 2
+
+[shakeWaterFeature]
+	#「抖水动画功能」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，女仆(已驯服或野生)被雨淋(正在下雨、头顶能看见天空且该群系降水为雨)且头顶上方 8 格内没有实体方块遮挡、且不在水中/游泳时，有 shakeWaterChance 概率完整播放一次 shakewater.animation.json 里的 shakewater 动画，并用黑色气泡随机说一句「下雨了...」或「衣服被打湿了...」。该动画覆盖女仆的其他动画(包括 hi 打招呼动画，不会被 hi 打断)，但可以和行走动画、坐下动画一起播放；且不会与本 mod 里女仆自己能触发的事件同时触发——触发前会先打断她正在进行的事件。
+	shakeWaterFeatureEnabled = true
+	#「抖水动画功能」概率：女仆被雨淋时播放 shakewater 动画的概率(百分比 0~100，默认 70，可自定义，需求点名要求生成配置)。
+	# Default: 70.0
+	# Range: 0.0 ~ 100.0
+	shakeWaterChance = 70.0
+	#「抖水动画功能」冷却：两次抖水动画之间的冷却(tick，默认 3000 = 2 分 30 秒，可自定义，需求点名要求生成配置)。
+	# Default: 3000
+	# Range: 0 ~ 72000
+	shakeWaterCooldownTicks = 3000
+
+[sohotFeature]
+	#「炎热动画功能」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，女仆(已驯服或野生)处于干燥不会下雨的群系(群系降水为 NONE，如热带草原/沙漠/恶地等，不包括地狱和末地)、且不在水中/游泳、也不在坐下时，有 sohotChance 概率完整播放一次 sohot.animation.json 里的 sohot 动画，并随机说一句「好热啊...」或「热死了...」。该动画覆盖女仆的其他动画(包括 hi 打招呼动画，不会被 hi 打断)，但可以和行走动画、坐下动画一起播放；若播放后女仆坐下会立即打断；且不会与本 mod 里女仆自己能触发的事件同时触发——触发前会先打断她正在进行的事件。
+	sohotFeatureEnabled = true
+	#「炎热动画功能」概率：女仆处于干燥炎热群系时播放 sohot 动画的概率(百分比 0~100，默认 70，可自定义，需求点名要求生成配置)。
+	# Default: 70.0
+	# Range: 0.0 ~ 100.0
+	sohotChance = 70.0
+	#「炎热动画功能」冷却：两次炎热动画之间的冷却(tick，默认 3000 = 2 分 30 秒，可自定义，需求点名要求生成配置)。
+	# Default: 3000
+	# Range: 0 ~ 72000
+	sohotCooldownTicks = 3000
+
+[slapFeature]
+	#「打耳光功能」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，玩家用手掌(palm)左击女仆(已驯服或野生)时，女仆会完整播放一次slap.animation.json 里的 slap1 或 slap2 动画(伪随机交替：上次播 slap1 下次就播 slap2，反之亦然)，并用黑色气泡随机说一句「好疼...」「........」「呜呜呜...」。该功能没有冷却；不能与本 mod 里女仆自己能触发的事件同时触发——触发前会先打断她正在进行的事件；动画覆盖女仆的其他动画，但可以和坐下/行走/水中站立/游泳动画一起播放，并会覆盖害怕(scare)动画；播放期间女仆的 X/Y/Z 方向运动向量都会被置零。关闭本开关只影响女仆的打耳光动画/台词，手掌依然固定造成 2 点伤害并发出 slap.ogg 音效。
+	slapFeatureEnabled = true
+
+[slapLeftFeature]
+	#「打耳光分支功能」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，玩家用手掌(palm)右击女仆(已驯服或野生)时，女仆会完整播放一次slapleft.animation.json 里的 slapleft1 或 slapleft2 动画(伪随机交替：上次播 slapleft1 下次就播 slapleft2，反之亦然)，并用黑色气泡随机说一句「好疼...」「........」「呜呜呜...」；每次右击都会发出 slap.ogg 音效，女仆受到 2 点来自该玩家的伤害。该功能没有冷却；不能与本 mod 里女仆自己能触发的事件同时触发——触发前会先打断她正在进行的事件；动画覆盖女仆的其他动画，但可以和坐下/行走/水中站立/游泳动画一起播放，并会覆盖害怕(scare)动画；播放期间女仆的 X/Y/Z 方向运动向量都会被置零。
+	slapLeftFeatureEnabled = true
+
+[wbhurtFeature]
+	#「扯坏尾巴功能」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，玩家主手持手掌(palm)、准星对着女仆(已驯服或野生)，按住鼠标右键即可触发扯坏尾巴功能：女仆被传送到玩家 1.5 格面前并一直保持，循环播放 wbhurt 动画，每 wbhurtDamageIntervalSeconds 秒受到 wbhurtDamageAmount 点来自该玩家的伤害，每 wbhurtSoundIntervalSeconds 秒随机发出 hurt4~hurt11 之一，每 wbhurtSpeechCooldownSeconds 秒用黑色气泡随机说一句痛苦台词；对已驯服女仆触发时还会减 2 点心情值。松开右键退出，退出时说一句台词；若按住超过 5 秒，退出后还会随机触发一次更多表情或播放一次 fumowb 动画。该功能没有冷却；与打耳光分支功能区分——短按右键(按住不足 0.3 秒)仍触发打耳光分支，按住右键触发扯坏尾巴；按住期间手掌不挥动。
+	wbhurtFeatureEnabled = true
+	#「扯坏尾巴功能」扣血间隔：扯坏尾巴期间每多少秒扣一次血(默认 1.0 秒，最少 0.1 秒，可自定义，需求点名要求生成配置)。
+	# Default: 1.0
+	# Range: 0.1 ~ 60.0
+	wbhurtDamageIntervalSeconds = 1.0
+	#「扯坏尾巴功能」扣血量：扯坏尾巴期间每次扣多少血(默认 2 点，可自定义，需求点名要求生成配置)。该伤害视为来自触发玩家(野生女仆会因此吸引仇恨反击)。
+	# Default: 2
+	# Range: 1 ~ 100
+	wbhurtDamageAmount = 2
+	#「扯坏尾巴功能」音效间隔：扯坏尾巴期间每多少秒发出一次音效(默认 1.0 秒，最少 0.1 秒，可自定义，需求点名要求生成配置)。
+	# Default: 1.0
+	# Range: 0.1 ~ 60.0
+	wbhurtSoundIntervalSeconds = 1.0
+	#「扯坏尾巴功能」指定音效：0 = 随机(默认)，1~8 分别只发出 hurt4/hurt5/hurt6/hurt7/hurt8/hurt9/hurt10/hurt11(需求点名要求生成配置)。超出 0~8 按随机处理。
+	# Default: 0
+	# Range: 0 ~ 8
+	wbhurtSoundIndex = 0
+	#「扯坏尾巴功能」台词间隔：扯坏尾巴期间每多少秒随机说一句痛苦台词(默认 8 秒，可自定义，需求点名要求生成配置)。
+	# Default: 8
+	# Range: 1 ~ 120
+	wbhurtSpeechCooldownSeconds = 8
+
+[loveLoatheFeature]
+	#「爱憎分明(callresponse)联动」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，若检测到车万女仆：爱憎分明(callresponse)模组已安装，则本 mod 里食欲值的全部变化条件(吃食物涨食欲/食物腐烂衰减等)全部失效，本 mod 的食欲值改为单向同步爱憎分明的饥饿值(每 tick 跟随爱憎分明的饥饿值变化)；若未安装爱憎分明，则保留本 mod 原有的食欲值全部变化逻辑。该模组为可选依赖，未安装时本开关无副作用。
+	loveLoatheCompatEnabled = true
+
+[winefoxMoreAnimationFeature]
+	#「酒狐更多动画(winefox moreanimation)联动」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。开启后，若检测到酒狐更多动画(winefox moreanimation)模组已安装，则在播放本 mod 的所有动画期间，禁止播放酒狐更多动画模组里的所有动画；关闭后恢复原来的逻辑。该模组为可选依赖，未安装时本开关无副作用。
+	winefoxMoreAnimationCompatEnabled = true
+
+[nightRaidFeature]
+	#「夜袭事件(night raid)」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。触发条件：玩家睡觉的那一瞬间，其周围 nightRaidRange 格范围内存在已驯服、且心情/食欲/睡眠三项数值都分别高于各自高阈值的女仆(处于睡眠时间或正在睡觉)，则有 nightRaidProbability 的概率触发夜袭事件。
+	nightRaidEnabled = true
+	#「夜袭事件」触发检测范围：玩家睡觉时，该范围内处于睡眠时间或正在睡觉的已驯服女仆可以参与夜袭(默认 10.0 格，可自定义)。
+	# Default: 10.0
+	# Range: 0.0 ~ 128.0
+	nightRaidRange = 10.0
+	#「夜袭事件」触发概率：满足触发条件时触发夜袭事件的概率(默认 0.3 = 30%，可自定义，范围 0~1，0 = 关闭该事件)。
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	nightRaidProbability = 0.3
+	#「夜袭事件」冷却时间：一次夜袭事件结束后的冷却秒数(默认 300 秒 = 5 分钟，可自定义)。
+	# Default: 300
+	# Range: 0 ~ 86400
+	nightRaidCooldownSeconds = 300
+	#「夜袭事件」女仆来到玩家身边后播放原生 beg(卖萌)动画的持续秒数(默认 4 秒，可自定义)。
+	# Default: 4
+	# Range: 0 ~ 120
+	nightRaidBegDurationSeconds = 4
+	#「夜袭事件」女仆睡在玩家身上的竖直偏移(默认 0.0 格，正值向上，可自定义)。
+	# Default: 0.0
+	# Range: -4.0 ~ 4.0
+	nightRaidSleepOffsetUp = 0.0
+	#「夜袭事件」女仆睡在玩家身上的左右偏移(默认 0.0 格，正值玩家右侧，可自定义)。
+	# Default: 0.0
+	# Range: -4.0 ~ 4.0
+	nightRaidSleepOffsetSide = 0.0
+	#「夜袭事件」女仆睡在玩家身上的前后偏移(默认 0.0 格，正值玩家面朝方向，可自定义)。
+	# Default: 0.0
+	# Range: -4.0 ~ 4.0
+	nightRaidSleepOffsetForward = 0.0
+	#「夜袭事件」女仆睡在玩家身上时的朝向：false = 正方向(对准玩家所睡床的朝向)，true = 反方向(旋转 180 度)，可自定义。
+	nightRaidSleepFacingReverse = false
+	#「夜袭事件」女仆睡到玩家身上时变成狐狸形态(模型 AllBody 缩放 0、Fox 缩放 1)的概率(默认 0.5 = 50%，可自定义，0 = 不触发)。若女仆饰品栏里装有狐狸图腾，则不触发该功能(她本来就保持狐狸形态)。
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	nightRaidFoxFormProbability = 0.5
+	#「夜袭事件」参与夜袭的女仆在事件结束后的多少秒内不能触发打断睡觉动画事件(Interrupt Sleep Event)(默认 600 秒 = 10 分钟，可自定义)。
+	# Default: 600
+	# Range: 0 ~ 86400
+	nightRaidInterruptSleepBlockSeconds = 600
+	#「夜袭事件」女仆以正常行走速度走到玩家身边多少格内就算到达并开始播放 beg 动画(默认 1.5 格，可自定义)。
+	# Default: 1.5
+	# Range: 0.1 ~ 8.0
+	nightRaidArriveRange = 1.5
+	#「夜袭事件」自由视角退出按键的默认键码(默认 90 = Z 键，可自定义；也可在「按键设置」界面里调整)。
+	# Default: 90
+	# Range: 0 ~ 400
+	nightRaidKeyCode = 90
+
+[hairBrushFeature]
+	#「梳理毛发功能(hair brush)」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。只对已驯服的女仆生效。开启后：玩家用梳子右击女仆绑定、再右击方块绑定梳毛位置，女仆走到该方块进入梳理毛发模式；可用方向键调整位置、R/Y 旋转，用梳子右击女仆不同部位触发不同梳毛行为。
+	hairBrushEnabled = true
+	#「梳理毛发功能」撒娇触发次数：在同一类梳理毛发行为(头发/尾巴/耳朵)累计触发该次数后，下一次同类行为改为播放一次撒娇动画并冒爱心(默认 4 次，可自定义)。
+	# Default: 4
+	# Range: 1 ~ 100
+	hairBrushHappyCount = 4
+	#「梳理毛发功能」退出距离：进入梳理毛发模式的女仆与主人距离超过该格数时自动退出梳理毛发模式(默认 24.0 格)。
+	# Default: 24.0
+	# Range: 1.0 ~ 128.0
+	hairBrushExitRange = 24.0
+	#「梳理毛发请求事件」总开关：true = 开启，false = 关闭(默认 true)。开启后，已驯服、心情高于低阈值、且被主人用梳子绑定过的女仆，在休息时间(日程 REST)且主人位于范围内时，可能主动走到主人身边请求梳毛。
+	brushRequestEnabled = true
+	#「梳理毛发请求事件」主人范围：主人必须在女仆周围该格数范围内，女仆才会触发请求(默认 16.0 格)。
+	# Default: 16.0
+	# Range: 1.0 ~ 128.0
+	brushRequestRange = 16.0
+	#「梳理毛发请求事件」触发概率：休息时间每 5 秒检查一次，满足条件时按该概率触发(默认 0.5 = 50%，0 = 永不触发)。
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	brushRequestProbability = 0.5
+	#「梳理毛发请求事件」冷却时间：触发一次后至少经过该秒数才能再次触发(默认 300 秒 = 5 分钟)。
+	# Default: 300
+	# Range: 0 ~ 86400
+	brushRequestCooldownSeconds = 300
+
+[holdHandFeature]
+	#「牵手功能(hold hand)」总开关：true = 开启，false = 关闭(默认 true，需求点名要求生成配置)。只对已驯服的女仆生效。开启后：玩家空手按住右键对准女仆模型的 LeftArm/LeftForeArm(左手牵)或RightArm/RightForeArm(右手牵)部位，女仆会先以正常速度走到主人身边 1 格内，然后一直面向主人、循环播放 holdhand 动画并紧跟着主人；松开右键即可退出。触发期间不会打开女仆 GUI，玩家移速变为 0.7 倍且不能疾跑。
+	holdHandEnabled = true
+	#「牵手功能」加心情值冷却：每次触发牵手功能时给女仆加 2 点心情值的冷却秒数(默认 300 秒 = 5 分钟，可自定义)。冷却未到则不重复加心情值。
+	# Default: 300
+	# Range: 0 ~ 86400
+	holdHandHeartCooldownSeconds = 300
+
+[giftFeature]
+	#「赠礼事件(gift)」冷却时间：一次赠礼事件触发后，该女仆至少经过多少秒才能再次触发赠礼事件(默认 900 秒 = 15 分钟)。
+	# Default: 900
+	# Range: 0 ~ 86400
+	giftEventCooldownSeconds = 900

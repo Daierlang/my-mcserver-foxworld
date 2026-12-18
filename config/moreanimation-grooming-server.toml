@@ -1,0 +1,11 @@
+[grooming]
+	#休息日程自动梳毛邀请；服务端权威，关闭不影响已开始的正式梳毛
+	enableAutoGroomRequest = true
+	#检查与请求结束冷却的分钟数；全新安装默认为1
+	# Default: 1
+	# Range: 1 ~ 60
+	autoGroomRequestCheckIntervalMinutes = 1
+	#资格通过后的概率；全新安装默认为50，零关闭自动邀请
+	# Default: 50
+	# Range: 0 ~ 100
+	autoGroomRequestChancePercent = 50
