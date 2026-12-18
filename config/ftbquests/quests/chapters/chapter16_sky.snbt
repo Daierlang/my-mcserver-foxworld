@@ -138,5 +138,39 @@
 			x: 15.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["0000000000002006"]
+			id: "0000000000002007"
+			rewards: [{
+				id: "0000000030012070"
+				table_id: 3585L
+				type: "random"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "0000000020012070"
+				item: { count: 1, id: "ballsports:pingpong_paddle" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0000000000002007"]
+			id: "0000000000002008"
+			rewards: [{
+				id: "0000000030012080"
+				table_id: 3585L
+				type: "random"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "0000000020012080"
+				item: { count: 1, id: "ballsports:pingpong_table" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 3.0d
+		}
 	]
 }
