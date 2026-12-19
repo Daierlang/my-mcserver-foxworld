@@ -37,3 +37,8 @@ config/touhou_little_maid/sites/llm.json
 config/ftbquests/quests_backup_*/
 
 
+
+# 临时 jar 解包检查目录与清单备份文件（不入库）
+/.tmp_jar_inspect/
+client/client-mods-manifest.txt.bak-*
+/quests_backup_*/

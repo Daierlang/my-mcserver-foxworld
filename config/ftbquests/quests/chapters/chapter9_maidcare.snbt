@@ -366,5 +366,73 @@
 			x: 9.0d
 			y: 6.0d
 		}
+		{
+			dependencies: ["0000000000001901"]
+			id: "0000000000001912"
+			rewards: [{
+				id: "0000000030019120"
+				table_id: 3585L
+				type: "random"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "0000000020019120"
+				item: { count: 1, id: "maid_cute_activity:mealbell" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0000000000001901"]
+			id: "0000000000001913"
+			rewards: [{
+				id: "0000000030019130"
+				table_id: 3585L
+				type: "random"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "0000000020019130"
+				item: { count: 1, id: "moreanimation:grooming_brush" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0000000000001912"]
+			id: "0000000000001914"
+			rewards: [{
+				id: "0000000030019140"
+				table_id: 3585L
+				type: "random"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "0000000020019140"
+				item: { count: 1, id: "jiuhu_wardrobe:cloth" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["0000000000001914"]
+			id: "0000000000001915"
+			rewards: [{
+				id: "0000000030019150"
+				table_id: 3585L
+				type: "random"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "0000000020019150"
+				item: { count: 1, id: "jiuhu_wardrobe:berry_wardrobe" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 9.0d
+		}
 	]
 }
